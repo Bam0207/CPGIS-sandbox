@@ -1,0 +1,106 @@
+{% extends "main.html" %}
+
+{# Home page with an illustrated, clickable map. Used only by docs/index.md (template: home.html). #}
+
+{% block extrahead %}
+  {{ super() }}
+  <style>.md-main{display:none}</style>
+{% endblock %}
+
+{% block tabs %}
+  {{ super() }}
+  <section class="cp-home">
+    <div class="cp-map">
+      <svg class="cp-map__art" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect width="1200" height="680" fill="#E4E3D3"/>
+  <rect width="1200" height="300" fill="#D5E4F4"/>
+  <g class="cp-cloud" style="animation-duration:46s"><ellipse cx="140" cy="90" rx="46" ry="16" fill="#ffffff"/><ellipse cx="175" cy="78" rx="30" ry="16" fill="#ffffff"/></g>
+  <g class="cp-cloud" style="animation-duration:60s;animation-delay:-20s"><ellipse cx="330" cy="200" rx="40" ry="13" fill="#ffffff"/><ellipse cx="360" cy="190" rx="24" ry="13" fill="#ffffff"/></g>
+  <g class="cp-cloud" style="animation-duration:52s;animation-delay:-9s"><ellipse cx="860" cy="210" rx="44" ry="14" fill="#ffffff"/><ellipse cx="890" cy="198" rx="26" ry="14" fill="#ffffff"/></g>
+  <path d="M0 300 C 120 250, 230 240, 360 275 S 600 230, 760 262 S 1040 225, 1200 270 L1200 320 L0 320 Z" fill="#B7CDC2"/>
+  <path d="M0 315 C 160 285, 320 300, 470 292 S 820 300, 1200 290 L1200 330 L0 330 Z" fill="#789F90"/>
+  <rect y="328" width="1200" height="352" fill="#E4E3D3"/>
+  <g fill="none" stroke="#CAC7A7" stroke-width="1.5" opacity="0.8">
+    <path d="M380 360 C 470 340, 560 380, 640 360 S 760 350, 820 370"/>
+    <path d="M420 400 C 500 385, 570 415, 640 400"/>
+    <path d="M940 480 C 1010 460, 1080 490, 1160 470"/>
+    <path d="M960 520 C 1030 505, 1100 530, 1180 515"/>
+    <path d="M300 640 C 380 620, 450 650, 540 632"/>
+  </g>
+  <g id="spot-river" class="cp-art">
+    <path d="M120 300 C 240 360, 170 430, 320 475 S 560 515, 640 590 S 820 690, 920 700" fill="none" stroke="#5CB8B2" stroke-width="26" stroke-linecap="round"/>
+    <path class="cp-flow" d="M120 300 C 240 360, 170 430, 320 475 S 560 515, 640 590 S 820 690, 920 700" fill="none" stroke="#B5E3D8" stroke-width="4" stroke-linecap="round" stroke-dasharray="16 28"/>
+    <path id="river-label-path" d="M300 448 C 380 470, 470 476, 560 492" fill="none"/>
+    <text class="cp-label cp-label--water"><textPath href="#river-label-path" startOffset="18%">Topics</textPath></text>
+  </g>
+  <g id="spot-forest" class="cp-art">
+    <g class="cp-tree" style="animation-delay:-0.2s"><rect x="146.1" y="455.0" width="3.6" height="9.0" fill="#6b5a3a"/><path d="M147.9 424.6 L161.3 456.8 L134.5 456.8 Z" fill="#1f5a43"/><path d="M147.9 412.0 L157.7 438.9 L138.0 438.9 Z" fill="#1f5a43"/></g><g class="cp-tree" style="animation-delay:-0.2s"><rect x="87.1" y="470.0" width="3.5" height="8.8" fill="#6b5a3a"/><path d="M88.9 440.1 L102.0 471.8 L75.7 471.8 Z" fill="#1f5a43"/><path d="M88.9 427.8 L98.5 454.2 L79.2 454.2 Z" fill="#1f5a43"/></g><g class="cp-tree" style="animation-delay:-1.7s"><rect x="213.4" y="470.0" width="3.4" height="8.6" fill="#6b5a3a"/><path d="M215.1 440.7 L228.0 471.7 L202.2 471.7 Z" fill="#3A913F"/><path d="M215.1 428.7 L224.6 454.5 L205.6 454.5 Z" fill="#3A913F"/></g><g class="cp-tree" style="animation-delay:-3.3s"><rect x="134.9" y="500.0" width="4.1" height="10.2" fill="#6b5a3a"/><path d="M136.9 465.5 L152.1 502.0 L121.7 502.0 Z" fill="#154734"/><path d="M136.9 451.3 L148.1 481.7 L125.7 481.7 Z" fill="#154734"/></g><g class="cp-tree" style="animation-delay:-2.3s"><rect x="188.7" y="515.0" width="3.7" height="9.2" fill="#6b5a3a"/><path d="M190.5 483.8 L204.2 516.8 L176.7 516.8 Z" fill="#1f5a43"/><path d="M190.5 471.0 L200.6 498.5 L180.4 498.5 Z" fill="#1f5a43"/></g><g class="cp-tree" style="animation-delay:-3.9s"><rect x="82.7" y="520.0" width="4.1" height="10.3" fill="#6b5a3a"/><path d="M84.7 485.1 L100.1 522.1 L69.4 522.1 Z" fill="#154734"/><path d="M84.7 470.8 L96.0 501.5 L73.5 501.5 Z" fill="#154734"/></g><g class="cp-tree" style="animation-delay:-1.7s"><rect x="232.3" y="535.0" width="4.4" height="11.1" fill="#6b5a3a"/><path d="M234.6 497.3 L251.2 537.2 L217.9 537.2 Z" fill="#3A913F"/><path d="M234.6 481.8 L246.7 515.1 L222.4 515.1 Z" fill="#3A913F"/></g><g class="cp-tree" style="animation-delay:-3.3s"><rect x="163.4" y="560.0" width="4.1" height="10.2" fill="#6b5a3a"/><path d="M165.5 525.3 L180.8 562.0 L150.2 562.0 Z" fill="#1f5a43"/><path d="M165.5 511.0 L176.7 541.6 L154.3 541.6 Z" fill="#1f5a43"/></g><g class="cp-tree" style="animation-delay:-0.8s"><rect x="104.1" y="575.0" width="4.1" height="10.2" fill="#6b5a3a"/><path d="M106.2 540.2 L121.5 577.0 L90.8 577.0 Z" fill="#1f5a43"/><path d="M106.2 525.8 L117.4 556.6 L94.9 556.6 Z" fill="#1f5a43"/></g><g class="cp-tree" style="animation-delay:-0.2s"><rect x="213.0" y="585.0" width="4.3" height="10.6" fill="#6b5a3a"/><path d="M215.2 548.8 L231.1 587.1 L199.2 587.1 Z" fill="#1f5a43"/><path d="M215.2 533.9 L226.9 565.9 L203.5 565.9 Z" fill="#1f5a43"/></g><g class="cp-tree" style="animation-delay:-3.1s"><rect x="249.4" y="600.0" width="4.2" height="10.5" fill="#6b5a3a"/><path d="M251.5 564.2 L267.3 602.1 L235.7 602.1 Z" fill="#3A913F"/><path d="M251.5 549.4 L263.1 581.0 L239.9 581.0 Z" fill="#3A913F"/></g><g class="cp-tree" style="animation-delay:-1.2s"><rect x="67.3" y="610.0" width="4.5" height="11.3" fill="#6b5a3a"/><path d="M69.6 571.7 L86.5 612.3 L52.7 612.3 Z" fill="#3A913F"/><path d="M69.6 555.9 L82.0 589.7 L57.2 589.7 Z" fill="#3A913F"/></g><g class="cp-tree" style="animation-delay:-0.3s"><rect x="191.4" y="620.0" width="4.2" height="10.6" fill="#6b5a3a"/><path d="M193.5 584.0 L209.4 622.1 L177.6 622.1 Z" fill="#154734"/><path d="M193.5 569.1 L205.2 600.9 L181.9 600.9 Z" fill="#154734"/></g><g class="cp-tree" style="animation-delay:-2.9s"><rect x="125.6" y="625.0" width="4.0" height="10.0" fill="#6b5a3a"/><path d="M127.6 591.0 L142.6 627.0 L112.6 627.0 Z" fill="#3A913F"/><path d="M127.6 577.1 L138.6 607.0 L116.6 607.0 Z" fill="#3A913F"/></g>
+    <text class="cp-label cp-label--caps" x="165" y="420" text-anchor="middle">LABS</text>
+  </g>
+  <g id="spot-town" class="cp-art">
+    <rect x="880" y="340" width="30" height="100" fill="#ffffff" stroke="#154734" stroke-width="2"/><rect x="887" y="352" width="6" height="8" fill="#5CB8B2"/><rect x="897" y="352" width="6" height="8" fill="#5CB8B2"/><rect x="887" y="370" width="6" height="8" fill="#5CB8B2"/><rect x="897" y="370" width="6" height="8" fill="#5CB8B2"/><rect x="887" y="388" width="6" height="8" fill="#5CB8B2"/><rect x="897" y="388" width="6" height="8" fill="#5CB8B2"/><rect x="720" y="400" width="46" height="40" fill="#ffffff" stroke="#154734" stroke-width="2"/><path d="M714 400 L743.0 372.0 L772 400 Z" fill="#F2C75C" stroke="#154734" stroke-width="2" stroke-linejoin="round"/><rect x="737.5" y="418.0" width="11.0" height="22.0" fill="#154734"/><rect x="790" y="380" width="40" height="52" fill="#ffffff" stroke="#154734" stroke-width="2"/><path d="M784 380 L810.0 343.6 L836 380 Z" fill="#BD8B13" stroke="#154734" stroke-width="2" stroke-linejoin="round"/><rect x="805.2" y="403.4" width="9.6" height="28.6" fill="#154734"/><rect x="845" y="405" width="52" height="36" fill="#ffffff" stroke="#154734" stroke-width="2"/><path d="M839 405 L871.0 379.8 L903 405 Z" fill="#F2C75C" stroke="#154734" stroke-width="2" stroke-linejoin="round"/><rect x="864.8" y="421.2" width="12.5" height="19.8" fill="#154734"/><rect x="760" y="445" width="44" height="34" fill="#ffffff" stroke="#154734" stroke-width="2"/><path d="M754 445 L782.0 421.2 L810 445 Z" fill="#BD8B13" stroke="#154734" stroke-width="2" stroke-linejoin="round"/><rect x="776.7" y="460.3" width="10.6" height="18.7" fill="#154734"/><rect x="830" y="450" width="40" height="32" fill="#ffffff" stroke="#154734" stroke-width="2"/><path d="M824 450 L850.0 427.6 L876 450 Z" fill="#F2C75C" stroke="#154734" stroke-width="2" stroke-linejoin="round"/><rect x="845.2" y="464.4" width="9.6" height="17.6" fill="#154734"/>
+    <text class="cp-label cp-label--caps" x="810" y="318" text-anchor="middle">PROJECTS</text>
+  </g>
+  <g id="spot-gallery" class="cp-art">
+    <path d="M985 590 L1045 562 L1105 590 Z" fill="#ffffff" stroke="#154734" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="990" y="590" width="110" height="10" fill="#ffffff" stroke="#154734" stroke-width="2"/>
+    <rect x="1000" y="600" width="9" height="34" fill="#ffffff" stroke="#154734" stroke-width="2"/>
+    <rect x="1028" y="600" width="9" height="34" fill="#ffffff" stroke="#154734" stroke-width="2"/>
+    <rect x="1053" y="600" width="9" height="34" fill="#ffffff" stroke="#154734" stroke-width="2"/>
+    <rect x="1081" y="600" width="9" height="34" fill="#ffffff" stroke="#154734" stroke-width="2"/>
+    <rect x="984" y="634" width="122" height="10" fill="#ffffff" stroke="#154734" stroke-width="2"/>
+    <circle cx="1045" cy="536" r="5" fill="#154734"/>
+    <text class="cp-label cp-label--place" x="1056" y="541">Gallery</text>
+  </g>
+  <g id="spot-satellite" class="cp-art">
+    <g class="cp-bob">
+      <rect x="985" y="88" width="34" height="22" rx="3" fill="#154734" transform="rotate(-18 1002 99)"/>
+      <rect x="940" y="98" width="38" height="16" fill="#ABCAE9" stroke="#154734" stroke-width="2" transform="rotate(-18 1002 99)"/>
+      <rect x="1026" y="84" width="38" height="16" fill="#ABCAE9" stroke="#154734" stroke-width="2" transform="rotate(-18 1002 99)"/>
+    </g>
+    <text class="cp-label cp-label--thin" x="1002" y="162" text-anchor="middle">Resources</text>
+  </g>
+</svg>
+      <div class="cp-home__intro">
+        <h1>Introduction to GIS</h1>
+        <a class="cp-home__button" href="{{ 'getting-started/overview.html' | url }}">Getting Started</a>
+      </div>
+      <div class="cp-place cp-place--up" data-spot="river" style="left:24%;top:63%;width:27%;height:18%"><button type="button" class="cp-place__hit" aria-expanded="false" aria-controls="menu-river"><span class="cp-sr-only">Topics</span></button><div class="cp-menu" id="menu-river"><p class="cp-menu__title">Topics</p><ul><li><a href="{{ 'topics/01-what-is-gis.html' | url }}">1 · What is GIS?</a></li><li><a href="{{ 'topics/02-spatial-data-models.html' | url }}">2 · Spatial Data Models</a></li><li><a href="{{ 'topics/03-coordinate-systems.html' | url }}">3 · Coordinate Systems</a></li><li><a href="{{ 'topics/01-what-is-gis.html' | url }}">All 15 topics →</a></li></ul></div></div><div class="cp-place cp-place--up" data-spot="forest" style="left:4%;top:58%;width:20%;height:36%"><button type="button" class="cp-place__hit" aria-expanded="false" aria-controls="menu-forest"><span class="cp-sr-only">Labs</span></button><div class="cp-menu" id="menu-forest"><p class="cp-menu__title">Labs</p><ul><li><a href="{{ 'labs/overview.html' | url }}">Lab overview</a></li><li><a href="{{ 'labs/lab01.html' | url }}">Lab 1 · First Map</a></li><li><a href="{{ 'labs/lab02.html' | url }}">Lab 2 · Vector Data</a></li><li><a href="{{ 'labs/lab03.html' | url }}">Lab 3 · Projections</a></li></ul></div></div><div class="cp-place cp-place--down" data-spot="town" style="left:57%;top:42%;width:20%;height:26%"><button type="button" class="cp-place__hit" aria-expanded="false" aria-controls="menu-town"><span class="cp-sr-only">Projects</span></button><div class="cp-menu" id="menu-town"><p class="cp-menu__title">Projects</p><ul><li><a href="{{ 'projects/overview.html' | url }}">Projects overview</a></li><li><a href="{{ 'projects/project0.html' | url }}">Project 0 · Thinking Spatially</a></li><li><a href="{{ 'projects/final-project.html' | url }}">Final Project</a></li></ul></div></div><div class="cp-place cp-place--up" data-spot="gallery" style="left:80%;top:75%;width:15%;height:21%"><button type="button" class="cp-place__hit" aria-expanded="false" aria-controls="menu-gallery"><span class="cp-sr-only">Gallery</span></button><div class="cp-menu" id="menu-gallery"><p class="cp-menu__title">Gallery</p><ul><li><a href="{{ 'gallery.html' | url }}">Map Gallery</a></li></ul></div></div><div class="cp-place cp-place--down" data-spot="satellite" style="left:77%;top:7%;width:16%;height:20%"><button type="button" class="cp-place__hit" aria-expanded="false" aria-controls="menu-satellite"><span class="cp-sr-only">Resources</span></button><div class="cp-menu" id="menu-satellite"><p class="cp-menu__title">Resources</p><ul><li><a href="{{ 'getting-started/resources.html' | url }}">Resources</a></li><li><a href="{{ 'reference/glossary.html' | url }}">Glossary</a></li><li><a href="{{ 'reference/data-sources.html' | url }}">Data sources</a></li></ul></div></div>
+    </div>
+    <nav class="cp-home__list" aria-label="Course sections">
+      <ul><li><a href="{{ 'topics/01-what-is-gis.html' | url }}">Topics</a></li><li><a href="{{ 'labs/overview.html' | url }}">Labs</a></li><li><a href="{{ 'projects/overview.html' | url }}">Projects</a></li><li><a href="{{ 'gallery.html' | url }}">Gallery</a></li><li><a href="{{ 'getting-started/resources.html' | url }}">Resources</a></li></ul>
+    </nav>
+  </section>
+  <script>
+  (function () {
+    var places = document.querySelectorAll(".cp-place");
+    function art(p) { return document.getElementById("spot-" + p.dataset.spot); }
+    function close(except) {
+      places.forEach(function (p) {
+        if (p === except) return;
+        p.classList.remove("is-open");
+        p.querySelector(".cp-place__hit").setAttribute("aria-expanded", "false");
+      });
+    }
+    places.forEach(function (p) {
+      var hit = p.querySelector(".cp-place__hit");
+      ["mouseenter", "focusin"].forEach(function (e) {
+        p.addEventListener(e, function () { var a = art(p); if (a) a.classList.add("is-active"); });
+      });
+      ["mouseleave", "focusout"].forEach(function (e) {
+        p.addEventListener(e, function () { if (!p.matches(":hover") && !p.contains(document.activeElement)) { var a = art(p); if (a) a.classList.remove("is-active"); } });
+      });
+      hit.addEventListener("click", function () {
+        var open = !p.classList.contains("is-open");
+        close(p);
+        p.classList.toggle("is-open", open);
+        hit.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".cp-place")) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+  </script>
+{% endblock %}
+
+{% block content %}{% endblock %}

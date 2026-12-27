@@ -1,3 +1,10 @@
+---
+template: home.html
+hide:
+  - navigation
+  - toc
+---
+
 # Introduction to Geographic Information Systems
 
 ![GIS Banner](images/banners/gis-banner.jpg)
