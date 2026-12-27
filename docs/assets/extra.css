@@ -172,7 +172,7 @@
 }
 
 /* ---------- Map home page (overrides/home.html) ---------- */
-.cp-home { background: #E4E3D3; }
+.cp-home { background: #8DB36B; }
 .cp-map {
   position: relative;
   width: 100%;
@@ -184,15 +184,22 @@
 .cp-home__intro {
   position: absolute;
   left: 50%;
-  top: 9%;
+  top: 8%;
   transform: translateX(-50%);
-  width: min(90%, 44rem);
+  width: min(88%, 34rem);
+  padding: 1.4rem 1.6rem 1.5rem;
   text-align: center;
+  background: #FBF6E9;
+  border: 2px solid var(--cp-green);
+  outline: 1px solid var(--cp-green);
+  outline-offset: -8px;
+  border-radius: 6px;
+  box-shadow: 3px 5px 0 rgba(44, 74, 42, 0.28);
   z-index: 2;
 }
 .cp-home__intro h1 {
   margin: 0 0 1rem;
-  font-size: clamp(1.8rem, 4.6vw, 3.6rem);
+  font-size: clamp(1.6rem, 4vw, 3.2rem);
   line-height: 1.05;
   font-weight: 800;
   color: var(--cp-green);
@@ -223,17 +230,24 @@
 }
 #spot-satellite .cp-label { stroke: #D5E4F4; }
 
+/* Ribbon labels and compass */
+.cp-ribbon__text {
+  font-family: var(--md-text-font-family, "Source Sans 3", sans-serif);
+  font-weight: 700; letter-spacing: 0.2em; fill: var(--cp-green); pointer-events: none;
+}
+.cp-compass { font: 700 13px var(--md-text-font-family, sans-serif); fill: #3b2f22; }
+
 /* Hover / focus highlight on the drawing */
 .cp-art { transition: transform 0.25s ease, filter 0.25s ease; transform-box: fill-box; transform-origin: center; }
 .cp-art.is-active { transform: translateY(-4px); filter: drop-shadow(0 4px 0 rgba(21, 71, 52, 0.18)); }
 
 /* Gentle motion */
-.cp-flow { animation: cp-flow 3s linear infinite; }
+.cp-flow { animation: cp-flow 4s linear infinite; }
 @keyframes cp-flow { to { stroke-dashoffset: -88; } }
 .cp-cloud { animation: cp-drift 50s ease-in-out infinite alternate; }
 @keyframes cp-drift { from { transform: translateX(-30px); } to { transform: translateX(40px); } }
 .cp-tree { transform-box: fill-box; transform-origin: 50% 100%; animation: cp-sway 5s ease-in-out infinite alternate; }
-@keyframes cp-sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+@keyframes cp-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
 .cp-bob { animation: cp-bob 4s ease-in-out infinite alternate; }
 @keyframes cp-bob { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) {
@@ -280,7 +294,7 @@
 /* Plain list for phones, where the map is too small to tap */
 .cp-home__list { display: none; }
 @media screen and (max-width: 44.9375em) {
-  .cp-map { aspect-ratio: auto; height: 26rem; }
+  .cp-map { aspect-ratio: auto; height: 24rem; }
   .cp-map__art { height: 100%; }
   .cp-place { display: none; }
   .cp-home__intro { top: 7%; }
