@@ -328,7 +328,7 @@
 
 /* The map carries on below the fold, then the welcome and section cards */
 .cp-welcome { background: #FBF6E9; }
-.cp-ext { position: relative; width: 100%; aspect-ratio: 1200 / 460; overflow: visible; background: #8fd14f; }
+.cp-ext { position: relative; width: 100%; aspect-ratio: 1200 / 460; overflow: visible; background: linear-gradient(#8fd14f 0, #8fd14f 8%, #FBF6E9 50%); }
 .cp-ext__art { display: block; width: 100%; height: 100%; overflow: visible; }
 .cp-welcome__inner { max-width: 62rem; margin: -6rem auto 0; padding: 0 1.2rem 4rem; position: relative; }
 .cp-welcome h2 { margin: 0 0 0.6rem; font-size: 1.9rem; font-weight: 800; color: var(--cp-green); text-align: center; }
