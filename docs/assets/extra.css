@@ -280,13 +280,13 @@
 .cp-menu {
   position: absolute;
   left: 50%;
-  min-width: 13rem;
+  width: max-content;
   transform: translateX(-50%);
   margin-top: 0.15rem;
   background: #ffffff;
   border: 2px solid var(--cp-green);
   border-radius: 10px;
-  padding: 0.7rem 0.9rem 0.6rem;
+  padding: 0.55rem 1.1rem 0.5rem;
   box-shadow: 0 6px 18px rgba(21, 71, 52, 0.18);
   opacity: 0;
   visibility: hidden;
@@ -303,6 +303,7 @@
 .cp-menu__title { margin: 0 0 0.35rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cp-gray); }
 .cp-menu ul { list-style: none; margin: 0; padding: 0; }
 .cp-menu li { margin: 0; }
+.cp-menu ul:has(> li:only-child) { text-align: center; }
 .cp-menu a { display: block; padding: 0.28rem 0; font-size: 0.85rem; font-weight: 600; color: var(--cp-green); text-decoration: none; white-space: nowrap; }
 .cp-menu a:hover, .cp-menu a:focus-visible { text-decoration: underline; text-decoration-color: var(--cp-gold); text-underline-offset: 4px; }
 
