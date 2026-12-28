@@ -349,19 +349,28 @@
   .cp-welcome h2 { font-size: 1.5rem; }
 }
 
-/* Title as a storybook scroll with an illuminated initial */
+/* Title in a storybook cartouche: centred lettering, fancy first letter */
 .cp-home__intro.cp-scroll {
-  top: 3.2%; width: 52%; padding: clamp(0.9rem, 2.2vw, 1.9rem) clamp(2.6rem, 5vw, 4.4rem) clamp(0.9rem, 2vw, 1.6rem);
+  top: 1.2%; width: 52%; aspect-ratio: 600 / 230; padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: none; border: 0; outline: 0; box-shadow: none; border-radius: 0;
 }
 .cp-scroll__bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
 .cp-scroll .cp-scroll__title {
-  margin: 0 0 0.8rem; text-align: left; display: flow-root;
-  font-family: "IM Fell English", Georgia, "Times New Roman", serif; font-weight: 400;
-  font-size: clamp(1.15rem, 2.45vw, 2.1rem); line-height: 1.12; color: #3a2416; letter-spacing: 0;
+  margin: 0.6vw 0 0.9vw; text-align: center; font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-weight: 400; line-height: 1; letter-spacing: 0.02em;
 }
-.cp-initial { float: left; width: 2.3em; height: 2.3em; margin: 0.04em 0.18em 0 0; }
-.cp-scroll .cp-home__button { font-family: "IM Fell English SC", Georgia, serif; font-size: clamp(0.85rem, 1.2vw, 1rem); letter-spacing: 0.03em; }
+.cp-scroll__small { display: block; font-size: 1.8vw; color: #7a3a1a; letter-spacing: 0.06em; }
+.cp-fancy {
+  display: inline-block; font-size: 1.85em; line-height: 0.8; margin-right: 0.02em; vertical-align: -0.12em;
+  color: #b2321f; -webkit-text-stroke: 0.035em #BD8B13; text-shadow: 0.05em 0.05em 0 rgba(43, 29, 18, 0.25);
+}
+.cp-scroll__big { display: block; margin-top: 0.15em; font-size: 2.3vw; color: #154734; }
+.cp-scroll .cp-home__button {
+  font-family: "IM Fell English SC", Georgia, serif; font-size: 1.15vw; letter-spacing: 0.04em;
+  padding: 0.45vw 1.5vw; border: 1.5px solid #2e6b45;
+}
 @media screen and (max-width: 44.9375em) {
-  .cp-home__intro.cp-scroll { width: 92%; padding: 0.8rem 2.4rem; }
+  .cp-home__intro.cp-scroll { width: 94%; top: 2%; }
+  .cp-scroll__small { font-size: 4.2vw; } .cp-scroll__big { font-size: 5.4vw; } .cp-scroll .cp-home__button { font-size: 3vw; }
 }
