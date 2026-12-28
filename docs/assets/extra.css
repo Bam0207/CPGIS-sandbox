@@ -172,12 +172,12 @@
 }
 
 /* ---------- Map home page (overrides/home.html) ---------- */
-.cp-home { background: #9fd3d0; }
+.cp-home { background: #8fd14f; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 .cp-map {
   position: relative;
   width: 100%;
   aspect-ratio: 1200 / 640;
-  overflow: hidden;
+  overflow: visible;
 }
 .cp-map__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
@@ -238,6 +238,8 @@
 .cp-ship { animation: cp-rock 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes cp-rock { from { rotate: -3deg; } to { rotate: 3deg; } }
 .cp-surf { animation: cp-surf 6s linear infinite; }
+.cp-sparkle { animation: cp-twinkle 3s ease-in-out infinite alternate; }
+@keyframes cp-twinkle { from { opacity: .1; } to { opacity: .8; } }
 @keyframes cp-surf { to { stroke-dashoffset: -64; } }
 
 /* Ribbon labels and compass */
@@ -261,7 +263,7 @@
 .cp-bob { animation: cp-bob 4s ease-in-out infinite alternate; }
 @keyframes cp-bob { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) {
-  .cp-flow, .cp-cloud, .cp-tree, .cp-bob, .cp-ship, .cp-surf { animation: none; }
+  .cp-flow, .cp-cloud, .cp-tree, .cp-bob, .cp-ship, .cp-surf, .cp-sparkle { animation: none; }
   .cp-art { transition: none; }
 }
 
@@ -280,6 +282,7 @@
   left: 50%;
   min-width: 13rem;
   transform: translateX(-50%);
+  margin-top: 0.15rem;
   background: #ffffff;
   border: 2px solid var(--cp-green);
   border-radius: 10px;
@@ -300,7 +303,7 @@
 .cp-menu__title { margin: 0 0 0.35rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cp-gray); }
 .cp-menu ul { list-style: none; margin: 0; padding: 0; }
 .cp-menu li { margin: 0; }
-.cp-menu a { display: block; padding: 0.35rem 0; font-size: 0.85rem; font-weight: 600; color: var(--cp-green); text-decoration: none; white-space: nowrap; }
+.cp-menu a { display: block; padding: 0.28rem 0; font-size: 0.85rem; font-weight: 600; color: var(--cp-green); text-decoration: none; white-space: nowrap; }
 .cp-menu a:hover, .cp-menu a:focus-visible { text-decoration: underline; text-decoration-color: var(--cp-gold); text-underline-offset: 4px; }
 
 /* Plain list for phones, where the map is too small to tap */
