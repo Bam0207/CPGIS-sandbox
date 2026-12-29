@@ -1,10 +1,10 @@
 # Introduction to Geographic Information Systems
 
-![GIS Course Banner](docs/images/gis-banner.jpg)
+![GIS Course Banner](docs/images/banners/gis-banner.jpg)
 
 An open-source, comprehensive online course for learning GIS fundamentals. Built with MkDocs Material.
 
-🌐 **Live Site**: [https://kashingtondc.github.io/CPGIS](https://kashingtondc.github.io/CPGIS)
+🌐 **Live Site**: [https://bam0207.github.io/CPGIS-sandbox](https://bam0207.github.io/CPGIS-sandbox)
 
 ## About
 
@@ -33,7 +33,7 @@ Perfect for undergraduate students, self-learners, and professionals wanting to 
 
 ### For Students/Learners
 
-Visit the [live course website](https://kashingtondc.github.io/CPGIS) and start learning!
+Visit the [live course website](https://bam0207.github.io/CPGIS-sandbox) and start learning!
 
 ### For Instructors (Forking/Customizing)
 
@@ -209,7 +209,7 @@ Built with:
 
 ## Support
 
-- 📖 [Course Documentation](https://kashingtondc.github.io/CPGIS)
+- 📖 [Course Documentation](https://bam0207.github.io/CPGIS-sandbox)
 - 💬 [Discussions](https://github.com/kashingtondc/CPGIS/discussions)
 - 🐛 [Issue Tracker](https://github.com/kashingtondc/CPGIS/issues)
 - 📧 Email: aaahamed@calpoly.edu
