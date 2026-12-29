@@ -593,7 +593,7 @@
 /* ---------- Step-by-step lessons (assets/lesson.js) ---------- */
 .lesson.is-ready > .lesson-step[hidden] { display: none; }
 .lesson-walk {
-  position: relative; height: 9.5rem; margin: 0.4rem 0 0.4rem;
+  position: relative; height: 7.6rem; margin: 0;
   border: 2px solid #3a2416; border-radius: 14px; background: #a9d86e; overflow: hidden;
 }
 .lesson-walk__art { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -615,7 +615,7 @@
 }
 .lesson-station:focus-visible .lesson-station__dot { outline: 3px solid #154734; outline-offset: 3px; }
 .lesson-walk__sheep { position: absolute; transition: left .5s ease, top .5s ease; pointer-events: none; }
-.lesson-count { margin: 0 0 0.8rem; text-align: right; font-size: 0.75rem; font-weight: 700; color: #5d6b61; }
+.lesson-count { margin: 0.25rem 0 0; text-align: right; font-size: 0.75rem; font-weight: 700; color: #5d6b61; }
 .lesson-step > h2:first-child { margin-top: 0.4rem; }
 
 .md-typeset .quiz {
@@ -656,7 +656,36 @@
 
 @media (prefers-reduced-motion: reduce) { .lesson-walk__sheep, .lesson-walk__done { transition: none; } }
 @media screen and (max-width: 44.9375em) {
-  .lesson-walk { height: 8rem; }
+  .lesson-walk { height: 6.5rem; }
   .lesson-station__label { display: none; }
   .lesson-station.is-current .lesson-station__label { display: block; }
 }
+
+/* Lesson layout like mockup A: pinned walk, reading card left, question right, steps slide sideways */
+.lesson-bar {
+  position: sticky; top: 2.4rem; z-index: 3; margin: 0 -0.6rem 1rem; padding: 0.5rem 0.6rem 0.3rem;
+  background: var(--md-default-bg-color);
+}
+.lesson.is-ready > .lesson-step:not([hidden]) {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.6rem; align-items: start;
+}
+.lesson-main {
+  min-width: 0; padding: 0.6rem 1.6rem 1.2rem; background: var(--md-default-bg-color);
+  border: 2px solid #154734; border-radius: 14px; box-shadow: 4px 5px 0 rgba(21, 71, 52, .15);
+}
+.lesson-side { position: sticky; top: 12.8rem; display: flex; flex-direction: column; }
+.md-typeset .lesson-side .quiz { margin: 0; }
+.lesson-side .lesson-nav { border-top: 0; margin-top: 0.8rem; padding-top: 0; }
+.lesson-side .lesson-btn--next { flex: 1; }
+.lesson-step.is-enter-next { animation: cp-slide-in-r .35s ease both; }
+.lesson-step.is-enter-back { animation: cp-slide-in-l .35s ease both; }
+@keyframes cp-slide-in-r { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes cp-slide-in-l { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lesson-step.is-enter-next, .lesson-step.is-enter-back { animation: none; } }
+@media screen and (max-width: 59.9375em) {
+  .lesson.is-ready > .lesson-step:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .lesson-side { position: static; }
+  .lesson-main { padding: 0.4rem 1rem 1rem; }
+}
+.lesson-main > h2:first-child, .md-typeset .lesson-main > h2:first-child { margin-top: 0.6rem; }
+.lesson-main h2[tabindex="-1"]:focus { outline: none; }

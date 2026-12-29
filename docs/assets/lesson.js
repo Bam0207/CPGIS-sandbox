@@ -129,15 +129,25 @@
     sheep.innerHTML = '<svg width="34" height="26" viewBox="0 0 34 26"><ellipse cx="16" cy="13" rx="11" ry="8" fill="#fff" stroke="#3a2416" stroke-width="1.6"/><circle cx="9" cy="9" r="4" fill="#fff" stroke="#3a2416" stroke-width="1.4"/><circle cx="20" cy="7" r="4.5" fill="#fff" stroke="#3a2416" stroke-width="1.4"/><ellipse cx="28" cy="13" rx="4.5" ry="4" fill="#3a2416"/><path d="M11 20 v5 M21 20 v5" stroke="#3a2416" stroke-width="2"/></svg>';
     walk.appendChild(sheep);
     var count = el('p', 'lesson-count');
-    lesson.insertBefore(count, lesson.firstChild);
-    lesson.insertBefore(walk, lesson.firstChild);
+    var bar = el('div', 'lesson-bar');
+    bar.appendChild(walk); bar.appendChild(count);
+    lesson.insertBefore(bar, lesson.firstChild);
 
     // ---- step controls
     steps.forEach(function (s, i) {
       s.setAttribute('aria-label', 'Step ' + (i + 1) + ' of ' + n + ': ' + (s.getAttribute('data-step') || ''));
-      s.querySelectorAll('.quiz').forEach(function (q) {
+      var quizzes = Array.prototype.slice.call(s.querySelectorAll('.quiz'));
+      quizzes.forEach(function (q) {
         buildQuiz(q, function () { done[i] = true; save(); paint(); });
       });
+      // two columns: the reading on the left, the question and buttons on the right
+      var main = el('div', 'lesson-main');
+      var side = el('aside', 'lesson-side');
+      Array.prototype.slice.call(s.childNodes).forEach(function (c) {
+        if (quizzes.indexOf(c) === -1) main.appendChild(c);
+      });
+      quizzes.forEach(function (q) { side.appendChild(q); });
+      s.appendChild(main); s.appendChild(side);
       var nav = el('div', 'lesson-nav');
       var back = el('button', 'lesson-btn lesson-btn--back', 'Back');
       back.type = 'button'; back.disabled = i === 0;
@@ -149,14 +159,20 @@
         if (i < n - 1) go(i + 1, true); else { save(); paint(); }
       });
       nav.appendChild(back); nav.appendChild(next);
-      s.appendChild(nav);
+      side.appendChild(nav);
     });
 
     function save() {
       store(key, { at: at, done: Object.keys(done).map(Number) });
     }
+    var dir = '';
     function paint() {
-      steps.forEach(function (s, i) { s.hidden = i !== at; });
+      steps.forEach(function (s, i) {
+        s.hidden = i !== at;
+        s.classList.remove('is-enter-next', 'is-enter-back');
+        if (i === at && dir) { void s.offsetWidth; s.classList.add(dir === 'next' ? 'is-enter-next' : 'is-enter-back'); }
+      });
+      dir = '';
       stations.forEach(function (b, i) {
         b.classList.toggle('is-current', i === at);
         b.classList.toggle('is-done', !!done[i] && i !== at);
@@ -169,13 +185,15 @@
       count.textContent = 'Step ' + (at + 1) + ' of ' + n;
     }
     function go(i, focus) {
-      at = Math.max(0, Math.min(n - 1, i));
+      var to = Math.max(0, Math.min(n - 1, i));
+      dir = to > at ? 'next' : to < at ? 'back' : '';
+      at = to;
       save(); paint();
       window.dispatchEvent(new Event('resize'));          // lets maps inside a step size themselves
       if (focus) {
         var h = steps[at].querySelector('h2, h3');
         if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-        var top = walk.getBoundingClientRect().top + window.scrollY - 80;
+        var top = lesson.getBoundingClientRect().top + window.scrollY - 60;
         if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
       }
     }
@@ -187,6 +205,12 @@
         if (steps[k].contains(target)) { go(k, false); target.scrollIntoView(); return; }
       }
     }
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (e.altKey || e.ctrlKey || e.metaKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
+      if (e.key === 'ArrowRight' && at < n - 1) { done[at] = true; go(at + 1, true); }
+      else if (e.key === 'ArrowLeft' && at > 0) go(at - 1, true);
+    });
     lesson.classList.add('is-ready');
     paint();
     openHash();

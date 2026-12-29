@@ -1,6 +1,7 @@
 ---
 hide:
   - toc
+  - navigation
 ---
 
 # Topic 1: What is GIS? Why is GIS Important?
