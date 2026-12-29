@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - map-home
   workflow_dispatch:
 
 permissions:
