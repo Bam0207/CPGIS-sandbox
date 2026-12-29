@@ -4,20 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 11: Spatial Interpolation
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Spatial interpolation creates continuous surfaces from point data, allowing you to estimate values at unsampled locations. This is essential for creating surfaces like temperature maps, precipitation zones, or elevation models from scattered measurements.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Understand the concept of spatial interpolation
-    - Distinguish between deterministic and geostatistical methods
-    - Apply IDW, Spline, and Kriging interpolation
-    - Choose appropriate interpolation methods for different data types
-    - Evaluate interpolation accuracy
-    - Create continuous surfaces from point data
+</div>
 
 <div class="lesson" data-topic="11" data-finish="index.html" markdown>
 

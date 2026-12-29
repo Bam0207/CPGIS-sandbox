@@ -4,21 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 7: Field Data Collection and GPS
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Collecting your own spatial data in the field is fundamental to many GIS projects. GPS devices, mobile apps, and drones enable precise location recording and data capture for ground-truthing, surveys, and mapping.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Understand how GPS/GNSS works (trilateration)
-    - Recognize different GPS accuracy levels
-    - Collect field data using GPS devices and mobile apps
-    - Import GPS data into GIS software
-    - Understand UAV/drone remote sensing capabilities
-    - Plan field data collection campaigns
-    - Integrate field data with other GIS layers
+</div>
 
 <div class="lesson" data-topic="7" data-finish="index.html" markdown>
 

@@ -4,20 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 12: Workflow Design and Best Practices
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Effective GIS work requires organized workflows, consistent methods, and good documentation. This topic covers professional practices that make your work reproducible, efficient, and collaborative.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Design efficient GIS workflows
-    - Organize files and folders properly
-    - Document your methods
-    - Create reproducible analyses
-    - Troubleshoot common problems
-    - Collaborate effectively on GIS projects
+</div>
 
 <div class="lesson" data-topic="12" data-finish="index.html" markdown>
 

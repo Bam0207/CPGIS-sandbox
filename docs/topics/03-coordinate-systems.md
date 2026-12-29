@@ -4,23 +4,24 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 3: Coordinate Systems, Map Projections, and Datums
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 One of the most important (and often challenging) aspects of GIS is understanding how we represent the 3D Earth on a 2D map. Coordinate reference systems are the foundation of all spatial analysis - get this wrong and your entire analysis will be wrong!
 
 !!! warning "Critical Topic"
     Understanding coordinate systems is **essential** for proper GIS work. Projection mismatches are one of the most common sources of errors in GIS projects. Taking time to master this will save you countless hours of debugging later.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Distinguish between geographic and projected coordinate systems
-    - Explain what datums are and why they matter
-    - Recognize common coordinate systems (WGS84, UTM, State Plane)
-    - Identify types of projection distortion
-    - Reproject vector and raster data between coordinate systems
-    - Choose appropriate coordinate systems for analysis
+</div>
 
 <div class="lesson" data-topic="3" data-finish="index.html" markdown>
 

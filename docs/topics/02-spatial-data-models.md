@@ -4,18 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 2: Spatial Data Models and Formats
+
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Now that you understand what GIS is, it's time to learn how spatial information is represented and stored in a GIS. Understanding spatial data formats is fundamental to everything else you'll do with GIS!
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Distinguish between vector and raster data models
-    - Understand when to use discrete vs. continuous representations
-    - Identify the three vector geometry types: points, lines, and polygons
-    - Explain what attribute tables are and how they link to spatial features
-    - Recognize common spatial data formats and their uses
+</div>
 
 <div class="lesson" data-topic="2" data-finish="index.html" markdown>
 

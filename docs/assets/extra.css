@@ -882,3 +882,17 @@ body:has(.cp-meadow) .md-content__inner > h1:first-child { display: none; }
 @media screen and (max-width: 44.9375em) {
   .md-typeset .cp-landing-title span { min-width: 0; padding: 1rem 4.2rem 1.4rem; }
 }
+
+/* Compact topic opening: title on the left, intro on the right */
+.md-typeset .topic-head {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0.6rem 2.4rem; align-items: center;
+  margin: 0 0 1rem;
+}
+.md-typeset .topic-head h1 { margin: 0; font-size: 2.1rem; line-height: 1.15; }
+.md-typeset .topic-head__intro > p { margin: 0 0 0.5rem; font-size: 0.85rem; line-height: 1.6; }
+.md-typeset .topic-head__intro > p:last-child { margin-bottom: 0; }
+.md-typeset .topic-head__intro .admonition { margin: 0.4rem 0 0; font-size: 0.7rem; }
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .topic-head { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .topic-head h1 { font-size: 1.7rem; }
+}

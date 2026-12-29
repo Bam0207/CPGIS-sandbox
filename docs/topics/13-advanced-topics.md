@@ -4,20 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 13: Advanced GIS Topics
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 This topic introduces advanced GIS capabilities including 3D analysis, network analysis, geocoding, and integration with other tools like Microsoft Excel.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Understand 3D GIS and terrain visualization
-    - Perform basic network analysis
-    - Geocode addresses to create point data
-    - Integrate GIS with Excel and other tools
-    - Recognize advanced analysis capabilities
-    - Know when to apply specialized GIS tools
+</div>
 
 <div class="lesson" data-topic="13" data-finish="index.html" markdown>
 

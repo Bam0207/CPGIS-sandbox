@@ -4,19 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 6: Vector Geoprocessing Operations
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Vector geoprocessing operations are the fundamental tools for spatial analysis. These tools allow you to answer complex spatial questions by manipulating and analyzing the geometric relationships between features.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Understand common vector geoprocessing operations
-    - Apply buffers, clips, intersects, and unions appropriately
-    - Combine multiple geoprocessing tools to solve spatial problems
-    - Choose the right tool for specific spatial analysis questions
-    - Troubleshoot common geoprocessing errors
+</div>
 
 <div class="lesson" data-topic="6" data-finish="index.html" markdown>
 

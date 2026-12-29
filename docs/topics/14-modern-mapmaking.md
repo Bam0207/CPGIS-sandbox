@@ -4,20 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 14: Modern Mapmaking and Web GIS
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 The web has transformed how we share and interact with maps. Web GIS enables interactive maps accessible to anyone with a browser, democratizing geographic information and enabling real-time collaboration.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Understand web mapping fundamentals
-    - Distinguish between web maps and desktop GIS
-    - Create interactive online maps
-    - Use ArcGIS Online or similar web platforms
-    - Share GIS data and maps via the web
-    - Understand mobile GIS capabilities
+</div>
 
 <div class="lesson" data-topic="14" data-finish="index.html" markdown>
 

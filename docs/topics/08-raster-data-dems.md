@@ -4,22 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 8: Raster Data and DEMs
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Raster data represents the world as a grid of cells (pixels), each containing a value. From satellite imagery to elevation models, rasters are fundamental for environmental analysis, remote sensing, and surface modeling.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Understand raster data structure and characteristics
-    - Distinguish between continuous and discrete rasters
-    - Work with multispectral satellite imagery
-    - Understand spatial resolution and its implications
-    - Create and analyze Digital Elevation Models (DEMs)
-    - Extract terrain derivatives (slope, aspect, hillshade)
-    - Generate contour lines from elevation data
-    - Choose appropriate raster data for analysis
+</div>
 
 <div class="lesson" data-topic="8" data-finish="index.html" markdown>
 

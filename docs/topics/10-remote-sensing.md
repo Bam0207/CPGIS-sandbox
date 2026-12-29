@@ -4,21 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 10: Remote Sensing Fundamentals
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Remote sensing is the science of obtaining information about Earth from a distance using satellites, aircraft, and drones. It provides critical data for monitoring vegetation, land cover, water resources, climate, and environmental change.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Understand the electromagnetic spectrum and spectral bands
-    - Distinguish between active and passive remote sensing
-    - Work with multispectral satellite imagery
-    - Calculate and interpret spectral indices (NDVI, NDWI, etc.)
-    - Understand the resolution trade-off (spatial, temporal, spectral)
-    - Download and process satellite data
-    - Apply remote sensing to environmental problems
+</div>
 
 <div class="lesson" data-topic="10" data-finish="index.html" markdown>
 

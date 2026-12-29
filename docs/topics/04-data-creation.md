@@ -4,21 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 4: Data Creation and Editing
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Creating and editing spatial data is a fundamental GIS skill. Whether digitizing features from imagery, collecting field data, or cleaning existing datasets, you need to understand how to create accurate, high-quality spatial data.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Create new point, line, and polygon features
-    - Edit existing feature geometry and attributes
-    - Use snapping and topology tools for accuracy
-    - Understand topology rules and relationships
-    - Digitize features from imagery and maps
-    - Calculate geometry attributes (area, length)
-    - Fix common data quality issues
+</div>
 
 <div class="lesson" data-topic="4" data-finish="index.html" markdown>
 

@@ -4,21 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 5: Table Management and Joins
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Attribute data is just as important as spatial data! Understanding how to manage attribute tables and join external data to spatial features is essential for GIS analysis and visualization.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Understand attribute table structure and field types
-    - Perform attribute queries and selections
-    - Create and calculate new fields
-    - Execute tabular joins to add external data
-    - Perform spatial joins based on location
-    - Distinguish between one-to-one and one-to-many joins
-    - Troubleshoot common join issues
+</div>
 
 <div class="lesson" data-topic="5" data-finish="index.html" markdown>
 

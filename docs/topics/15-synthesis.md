@@ -4,19 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 15: Synthesis and Moving Forward
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 This final topic brings together everything you've learned, helps you see the big picture, and prepares you for using GIS in your career or further studies.
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Connect concepts across the entire course
-    - Recognize when to apply different GIS techniques
-    - Plan complete GIS projects independently
-    - Continue learning GIS after this course
-    - Apply GIS to your field of interest
+</div>
 
 <div class="lesson" data-topic="15" data-finish="index.html" markdown>
 

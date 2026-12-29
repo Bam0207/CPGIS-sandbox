@@ -4,18 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 1: What is GIS? Why is GIS Important?
+
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Geographic Information Systems (GIS) are powerful tools that allow us to capture, store, analyze, and visualize spatial data. But what exactly *is* GIS, and why has it become so essential in our modern world?
 
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
+</div>
 
-    - Define what a Geographic Information System is
-    - Identify the key components of a GIS
-    - Explain why GIS is important across various disciplines
-    - Recognize GIS applications in everyday life
-    - Understand basic spatial thinking concepts
+</div>
 
 <div class="lesson" data-topic="1" data-finish="index.html" markdown>
 

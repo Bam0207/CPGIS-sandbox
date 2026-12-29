@@ -4,78 +4,21 @@ hide:
   - navigation
 ---
 
+<div class="topic-head" markdown>
+
+<div class="topic-head__title" markdown>
+
 # Topic 9: Raster Analysis and Map Algebra
 
+</div>
+
+<div class="topic-head__intro" markdown>
 
 Raster analysis uses mathematical operations on grid cells to extract information, classify data, and model spatial phenomena. Map algebra provides a powerful framework for combining rasters to answer complex spatial questions.
 
-Combine multiple factors to identify suitable locations.
+</div>
 
-**Example**: Find suitable locations for solar farm
-
-**Factors**:
-1. High solar exposure (south-facing slopes)
-2. Gentle terrain (slope < 15°)
-3. Not too high elevation
-4. Near existing roads
-5. Not in protected areas
-
----
-
-### Weighted Overlay Approach
-
-**Steps**:
-
-1. **Reclassify each factor** to 1-10 scale (10 = most suitable)
-
-2. **Assign weights** based on importance:
-   - Solar exposure: 40%
-   - Slope: 25%
-   - Distance to roads: 20%
-   - Elevation: 15%
-
-3. **Calculate weighted sum**:
-   ```
-   Suitability = (Solar * 0.40) + (Slope * 0.25) + 
-                 (Roads * 0.20) + (Elevation * 0.15)
-   ```
-
-4. **Apply constraints** (Boolean AND):
-   ```
-   Final = Suitability * (NOT Protected_Areas)
-   ```
-
-**Result**: Continuous suitability score (0-10)
-
----
-
-### Boolean Overlay Approach
-
-**Alternative**: Use strict criteria (YES/NO)
-
-**Example**:
-```
-Suitable = (Aspect >= 135) AND (Aspect <= 225) AND
-           (Slope < 15) AND
-           (Elevation < 1000) AND
-           (Distance_Roads < 5000) AND
-           (Protected == 0)
-```
-
-**Result**: Binary (1 = suitable, 0 = not suitable)
-
-**Simpler but less flexible than weighted approach!**
-
-??? abstract "Learning objectives"
-    By the end of this topic, you should be able to:
-
-    - Understand and apply map algebra operations
-    - Use the raster calculator for complex analyses
-    - Perform raster reclassification
-    - Extract raster values at point, line, and polygon locations
-    - Calculate zonal statistics
-    - Convert between raster and vector formats
-    - Build multi-step raster analysis workflows
+</div>
 
 <div class="lesson" data-topic="9" data-finish="index.html" markdown>
 
@@ -753,6 +696,64 @@ Using raster calculator:
 
 ## Multi-Criteria Suitability Analysis
 
+### Overview
+
+Combine multiple factors to identify suitable locations.
+
+**Example**: Find suitable locations for solar farm
+
+**Factors**:
+1. High solar exposure (south-facing slopes)
+2. Gentle terrain (slope < 15°)
+3. Not too high elevation
+4. Near existing roads
+5. Not in protected areas
+
+---
+
+### Weighted Overlay Approach
+
+**Steps**:
+
+1. **Reclassify each factor** to 1-10 scale (10 = most suitable)
+
+2. **Assign weights** based on importance:
+   - Solar exposure: 40%
+   - Slope: 25%
+   - Distance to roads: 20%
+   - Elevation: 15%
+
+3. **Calculate weighted sum**:
+   ```
+   Suitability = (Solar * 0.40) + (Slope * 0.25) + 
+                 (Roads * 0.20) + (Elevation * 0.15)
+   ```
+
+4. **Apply constraints** (Boolean AND):
+   ```
+   Final = Suitability * (NOT Protected_Areas)
+   ```
+
+**Result**: Continuous suitability score (0-10)
+
+---
+
+### Boolean Overlay Approach
+
+**Alternative**: Use strict criteria (YES/NO)
+
+**Example**:
+```
+Suitable = (Aspect >= 135) AND (Aspect <= 225) AND
+           (Slope < 15) AND
+           (Elevation < 1000) AND
+           (Distance_Roads < 5000) AND
+           (Protected == 0)
+```
+
+**Result**: Binary (1 = suitable, 0 = not suitable)
+
+**Simpler but less flexible than weighted approach!**
 
 ## Best Practices
 
