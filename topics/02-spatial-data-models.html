@@ -1,0 +1,2877 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An open-source course for learning GIS fundamentals">
+      
+      
+        <meta name="author" content="Dr. Aakash Ahamed">
+      
+      
+        <link rel="canonical" href="https://bam0207.github.io/CPGIS-sandbox/topics/02-spatial-data-models.html">
+      
+      
+        <link rel="prev" href="01-what-is-gis.html">
+      
+      
+        <link rel="next" href="03-coordinate-systems.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>2. Spatial Data Models - Introduction to Geographic Information Systems</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans 3";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+      <link rel="stylesheet" href="../assets/extra.css?v=96dc9ac4">
+    
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&family=IM+Fell+English+SC&display=swap">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#topic-2-spatial-data-models-and-formats" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Introduction to Geographic Information Systems" class="md-header__button md-logo" aria-label="Introduction to Geographic Information Systems" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introduction to Geographic Information Systems
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Spatial Data Models
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Bam0207/CPGIS-sandbox" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CPGIS-sandbox
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../gallery.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Gallery
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../getting-started/overview.html" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="index.html" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../labs/index.html" class="md-tabs__link">
+          
+  
+  
+  Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../projects/overview.html" class="md-tabs__link">
+          
+  
+  
+  Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Introduction to Geographic Information Systems" class="md-nav__button md-logo" aria-label="Introduction to Geographic Information Systems" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introduction to Geographic Information Systems
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Bam0207/CPGIS-sandbox" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CPGIS-sandbox
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gallery.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gallery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/software-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/storage-and-file-management.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage and File Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/resources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="01-what-is-gis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. What is GIS?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Spatial Data Models
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="02-spatial-data-models.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Spatial Data Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#two-fundamental-data-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two Fundamental Data Models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vector Data Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raster-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raster Data Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-vs-raster-when-to-use-each" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vector vs. Raster: When to Use Each?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attribute-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attribute Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-storage-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Storage Concepts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discrete-vs-continuous-phenomena" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discrete vs. Continuous Phenomena
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further Reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab Exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="03-coordinate-systems.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Coordinate Systems & Projections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="04-data-creation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Data Creation & Editing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="05-table-management.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Table Management & Joins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="06-vector-geoprocessing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Vector Geoprocessing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="07-field-data-gps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Field Data & GPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="08-raster-data-dems.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Raster Data & DEMs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="09-raster-analysis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Raster Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="10-remote-sensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Remote Sensing Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="11-interpolation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Interpolation & Zonal Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="12-workflow-design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Workflow Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="13-advanced-topics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Advanced Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="14-modern-mapmaking.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Modern Mapmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="15-synthesis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Synthesis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All labs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1 - First Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 - Vector Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Projections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab04.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 - Data Creation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab05.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 5 - Joins & Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab06.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 6 - Vector Geoprocessing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab07.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 7 - GPS Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab08.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 8 - Terrain Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab09.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 9 - Raster Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab10.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 10 - Remote Sensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab11.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 11 - Interpolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab12.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 12 - Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/project0.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project 0 - Thinking Spatially
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/project1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project 1 - Mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/project2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project 2 - Vector Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/project3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project 3 - Raster Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/project4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project 4 - Remote Sensing & Modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/final-project.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#two-fundamental-data-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two Fundamental Data Models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vector Data Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raster-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raster Data Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-vs-raster-when-to-use-each" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vector vs. Raster: When to Use Each?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attribute-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attribute Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-storage-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Storage Concepts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discrete-vs-continuous-phenomena" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discrete vs. Continuous Phenomena
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further Reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab Exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+  
+  
+
+
+<div class="topic-head">
+<div class="topic-head__title">
+<h1 id="topic-2-spatial-data-models-and-formats">Topic 2: Spatial Data Models and Formats</h1>
+</div>
+<div class="topic-head__intro">
+<p>Now that you understand what GIS is, it's time to learn how spatial information is represented and stored in a GIS. Understanding spatial data formats is fundamental to everything else you'll do with GIS!</p>
+</div>
+</div>
+<div class="lesson" data-finish="index.html" data-topic="2">
+<section class="lesson-step" data-step="Two models">
+<h2 id="two-fundamental-data-models">Two Fundamental Data Models</h2>
+<p>To represent the Real World in GIS, we must abstract our buildings, roads, environments, and topography into data formats that can be understood by a computer. </p>
+<p><img alt="Representing the Real World" src="../images/topic-images/topic-02/representing-the-real-world.png" /></p>
+<p>GIS uses two primary data models to represent data:</p>
+<div class="grid">
+<div class="admonition topic-box">
+<h4 class="look-h3" id="1-vector-data">1. Vector Data</h4>
+<p>Discrete features with defined boundaries</p>
+<ul>
+<li>Distinct objects, or <strong>features</strong> are represented with exact locations and shapes</li>
+<li>Can add attributes to categorize each feature</li>
+<li>Examples: buildings, roads, or administrative boundaries</li>
+</ul>
+</div>
+<div class="admonition topic-box">
+<h4 class="look-h3" id="2-raster-data">2. Raster Data</h4>
+<p>Continuous surfaces as a grid of cells</p>
+<ul>
+<li>Data is split into <strong>cells</strong> that each have a value</li>
+<li>Ideal for representing conditions across a large area</li>
+<li>Examples: elevation, temperature, or rainfall</li>
+</ul>
+</div>
+</div>
+<p>Think of it this way:</p>
+<ul>
+<li><strong>Vector</strong> = Drawing with pens to create precise lines and points</li>
+<li><strong>Raster</strong> = A tile mosaic with different shades and hues</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Test your Knowledge</p>
+<p>In the image below, <strong>Which data format do each of the layers use?</strong></p>
+<p><img align="left" alt="Representing the Real World with Customers, streets, parcels, elevation, and land usage" src="../images/topic-images/topic-02/representing-the-real-world.png" width="250" /></p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Data Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customers</td>
+<td>Vector (point)</td>
+</tr>
+<tr>
+<td>Streets</td>
+<td>Vector (line or polygon)</td>
+</tr>
+<tr>
+<td>Parcels</td>
+<td>Vector (polygon)</td>
+</tr>
+<tr>
+<td>Elevation</td>
+<td>Raster (continuous)</td>
+</tr>
+<tr>
+<td>Land Usage</td>
+<td>Raster (discrete)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="quiz" data-answer="1">
+<p class="quiz-q">Which data model stores the world as a grid of cells?</p>
+<ul>
+<li>Raster</li>
+<li>Vector</li>
+<li>Attribute table</li>
+</ul>
+<p class="quiz-why">Raster data divides space into a grid of equal cells, each holding a value.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Vector">
+<h2 id="vector-data-model">Vector Data Model</h2>
+<p>Vector data represents geographic features using <a href="https://en.wikipedia.org/wiki/Geometric_primitive"><strong>geometric primitives</strong></a>: points, lines, and polygons. Each feature in a vector dataset can be categorized using <strong>attributes</strong> to add information about the qualities of each shape.</p>
+<p><img alt="Vector Geometry Types" src="../images/topic-images/topic-02/vector-geometry-types.png" width="300" /></p>
+<p><strong>File formats:</strong> .gpkg, .geojson, .dwg, .kml, .shp(.shx, .dbf, .prj, etc.)</p>
+<h4 class="look-h3" id="vector-geometry">Vector Geometry</h4>
+<p>Vector Data is Represented with 3 main geometry types:</p>
+<p><strong>1. Points:</strong> Represent discrete locations with X, Y (and sometimes Z) coordinates.</p>
+<p><strong>2. Lines:</strong> Sequences of connected points forming paths or linear features. </p>
+<p><strong>3. Polygons:</strong> Closed shapes representing areas, defined by connected lines.</p>
+<div class="admonition topic-box">
+<h4 class="look-h3" id="points">Points</h4>
+<p><strong>Used for:</strong></p>
+<ul>
+<li>Sampling locations</li>
+<li>GPS waypoints</li>
+<li>Trees in an inventory</li>
+<li>Fire hydrants</li>
+<li>Weather stations</li>
+</ul>
+<p><strong>Real World Point Data</strong></p>
+<p>A dataset of coffee shops on Yelp where each point has:</p>
+<ul>
+<li><strong>Geometry</strong>: Latitude/Longitude coordinates for each shop location</li>
+<li><strong>Attributes</strong>: Shop name, hours, rating, price level</li>
+</ul>
+</div>
+<div class="admonition topic-box">
+<h4 class="look-h3" id="lines">Lines</h4>
+<p>Sequences of connected points forming paths or linear features.</p>
+<p><strong>Use Cases:</strong></p>
+<ul>
+<li>Roads and highways</li>
+<li>Rivers and streams</li>
+<li>Power lines</li>
+<li>Trails</li>
+<li>Political boundaries (when shown as lines)</li>
+</ul>
+<p><strong>Real World Line Data</strong></p>
+<p>A roads dataset for google maps where each line has:</p>
+<ul>
+<li><strong>Geometry</strong>: Series of coordinate pairs forming the road centerline</li>
+<li><strong>Attributes</strong>: Road name, speed limit, number of lanes, surface type</li>
+</ul>
+</div>
+<div class="admonition topic-box">
+<h4 class="look-h3" id="polygons">Polygons</h4>
+<p>Closed shapes representing areas, defined by connected lines.</p>
+<p><strong>Use Cases:</strong></p>
+<ul>
+<li>Parcel boundaries</li>
+<li>Lakes and water bodies</li>
+<li>Census Tracts</li>
+<li>Land use zones</li>
+<li>Building footprints</li>
+<li>Administrative boundaries </li>
+</ul>
+<p><strong>Real World Polygon Data</strong></p>
+<p>A land parcels dataset where each polygon has:</p>
+<ul>
+<li><strong>Geometry</strong>: Coordinates defining the property boundary of each parcel</li>
+<li><strong>Attributes</strong>: Parcel ID, owner, area, zoning, assessed value</li>
+</ul>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">A river drawn as a series of connected vertices is which vector geometry?</p>
+<ul>
+<li>Polygon</li>
+<li>Line</li>
+<li>Point</li>
+</ul>
+<p class="quiz-why">Lines connect vertices in order, which suits rivers, roads and trails.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Raster">
+<h2 id="raster-data-model">Raster Data Model</h2>
+<p>Raster data divides space into a regular <strong>grid of cells (pixels)</strong>, where each cell contains a value.</p>
+<p><img alt="Raster Data Representation" src="../images/topic-images/topic-02/raster-data-representations.png" /></p>
+<p><strong>File Formats:</strong> .tiff, .tif, .bmp, etc.</p>
+<div class="admonition topic-box">
+<h4 class="look-h3" id="key-raster-concepts">Key Raster Concepts</h4>
+<p><strong>Cell Size (Spatial Resolution)</strong></p>
+<p>The ground area covered by one pixel
+<em>Examples: 30m (Landsat), 10m (Sentinel), 1m (lidar)</em></p>
+<p><strong>Extent</strong></p>
+<p>The geographic area covered by the entire grid</p>
+<p><strong>Value/DN (Digital Number)</strong></p>
+<p>The data stored in each cell
+<em>Could represent elevation, temperature, reflectance, land cover class, etc.</em></p>
+<p><img alt="Key Raster Concepts" src="../images/topic-images/topic-02/key-raster-concepts.png" /></p>
+</div>
+<h4 class="look-h3" id="raster-data-types">Raster Data Types</h4>
+<p>Raster data can either represent <strong>continuous or discrete</strong> phenomena.</p>
+<p>For example, the picture below shows a map of the NDVI or Normalized difference vegetation index of LA County. The more red an area is, the more living vegetation was detected there at the time the image was captured.</p>
+<p><img alt="NDVI Example" src="../images/topic-images/topic-02/NDVI-example.png" /></p>
+<p>In this case, the raster represents a continuous data type, because each pixel is more or less red depending on how much vegetation is present.</p>
+<p><strong>Raster Data Storage Formats</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Discrete or Continuous</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Integer</strong></td>
+<td>Whole numbers only</td>
+<td>Discrete</td>
+<td>Soil Types, Land cover classes (1=forest, 2=water, etc.)</td>
+</tr>
+<tr>
+<td><strong>Float</strong></td>
+<td>Decimal numbers</td>
+<td>Continuous</td>
+<td>Elevation, Temperature, Soil pH</td>
+</tr>
+<tr>
+<td><strong>Binary</strong></td>
+<td>0 or 1 only</td>
+<td>Discrete</td>
+<td>Burned area (0=unburned, 1=burned)</td>
+</tr>
+</tbody>
+</table>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">What does a raster's spatial resolution describe?</p>
+<ul>
+<li>How many colors it can show</li>
+<li>The ground size each cell covers</li>
+<li>The number of attribute fields</li>
+</ul>
+<p class="quiz-why">A 30 m raster has cells that each cover 30 m × 30 m on the ground.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Vector or raster?">
+<h2 id="vector-vs-raster-when-to-use-each">Vector vs. Raster: When to Use Each?</h2>
+<p><img alt="When to Use Each" src="../images/topic-images/topic-02/when-to-use-each.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Vector</th>
+<th>Raster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Best For</strong></td>
+<td>Discrete features with clear boundaries</td>
+<td>Continuous phenomena and surfaces</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>Exact locations and shapes</td>
+<td>Limited by cell size</td>
+</tr>
+<tr>
+<td><strong>File Size</strong></td>
+<td>Generally smaller (for simple features)</td>
+<td>Can be very large (high resolution)</td>
+</tr>
+<tr>
+<td><strong>Analysis</strong></td>
+<td>Better for topology and networks</td>
+<td>Better for surface analysis and modeling</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td>Roads, parcels, administrative boundaries</td>
+<td>Elevation, satellite imagery, climate surfaces</td>
+</tr>
+<tr>
+<td><strong>Editing</strong></td>
+<td>Individual features easily edited</td>
+<td>Must edit cell by cell</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">You Can Convert Between Models</p>
+<ul>
+<li><strong>Vector → Raster</strong>: "Rasterizing" - assigns cell values based on vector attributes</li>
+<li><strong>Raster → Vector</strong>: "Vectorizing" - creates features from cell patterns</li>
+</ul>
+<p><img alt="Converting between Raster and Vector" src="../images/topic-images/topic-02/vector-to-raster-conversion.png" /></p>
+<p>Each time you convert between raster and vector, some data will be lost. You must use your judgement to weigh the trade-offs!</p>
+</div>
+<div class="quiz" data-answer="1">
+<p class="quiz-q">Which model is the better fit for property parcel boundaries?</p>
+<ul>
+<li>Vector</li>
+<li>Raster</li>
+</ul>
+<p class="quiz-why">Parcels are discrete features with sharp edges, which vector polygons represent precisely.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Attributes">
+<h2 id="attribute-tables">Attribute Tables</h2>
+<p>Both vector and raster data can have associated <strong>attribute data</strong> - information about each feature beyond just location.</p>
+<h4 class="look-h3" id="vector-attribute-tables">Vector Attribute Tables</h4>
+<p>Each row = one feature (point, line, or polygon)</p>
+<p>Each column = one attribute</p>
+<p><strong>Example: City Points Attribute Table</strong></p>
+<table>
+<thead>
+<tr>
+<th>OBJECTID</th>
+<th>CITY_NAME</th>
+<th>STATE</th>
+<th>POPULATION</th>
+<th>MEDIAN_INCOME</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>San Luis Obispo</td>
+<td>CA</td>
+<td>47,063</td>
+<td>$71,317</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Santa Barbara</td>
+<td>CA</td>
+<td>91,364</td>
+<td>$76,917</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Monterey</td>
+<td>CA</td>
+<td>28,575</td>
+<td>$68,456</td>
+</tr>
+</tbody>
+</table>
+<h4 class="look-h3" id="common-field-column-types">Common Field (Column) Types</h4>
+<table>
+<thead>
+<tr>
+<th>Data Type</th>
+<th>Description</th>
+<th>Example Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Text/String</strong></td>
+<td>Letters and characters</td>
+<td>"Oak Street", "Residential"</td>
+</tr>
+<tr>
+<td><strong>Integer</strong></td>
+<td>Whole numbers</td>
+<td>42, -17, 1000</td>
+</tr>
+<tr>
+<td><strong>Float/Double</strong></td>
+<td>Decimal numbers</td>
+<td>3.14159, -122.4567</td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>Date/time values</td>
+<td>2025-03-15, 14:30:00</td>
+</tr>
+<tr>
+<td><strong>Boolean</strong></td>
+<td>True/False</td>
+<td>True, False, 1, 0</td>
+</tr>
+</tbody>
+</table>
+<h4 class="look-h3" id="raster-attribute-tables-rats">Raster Attribute Tables (RATs)</h4>
+<p>For <strong>categorical rasters</strong>, each unique value can have attributes:</p>
+<table>
+<thead>
+<tr>
+<th>VALUE</th>
+<th>LAND_COVER</th>
+<th>DESCRIPTION</th>
+<th>COLOR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Forest</td>
+<td>Evergreen forest</td>
+<td>Dark green</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Grassland</td>
+<td>Open grassland</td>
+<td>Light green</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Urban</td>
+<td>Developed areas</td>
+<td>Gray</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Water</td>
+<td>Water bodies</td>
+<td>Blue</td>
+</tr>
+</tbody>
+</table>
+<div class="quiz" data-answer="1">
+<p class="quiz-q">In an attribute table, each row represents…</p>
+<ul>
+<li>One feature</li>
+<li>One field</li>
+<li>One map layer</li>
+</ul>
+<p class="quiz-why">Rows are features and columns are fields (attributes).</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Storage">
+<h2 id="data-storage-concepts">Data Storage Concepts</h2>
+<h4 class="look-h3" id="single-file-vs-multiple-files">Single File vs. Multiple Files</h4>
+<p>When saving data, many file formats save vector features layers and raster layers as one file. It is best to use these file formats, but you may run into shapefiles that require 5 different files to work properly.</p>
+<table>
+<thead>
+<tr>
+<th>File Structure</th>
+<th>Format</th>
+<th>Extension(s)</th>
+<th>Layer Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single File</td>
+<td>GeoPackage</td>
+<td><code>.gpkg</code></td>
+<td>Vector</td>
+</tr>
+<tr>
+<td>Single File</td>
+<td>GeoTIFF</td>
+<td><code>.tif</code></td>
+<td>Raster</td>
+</tr>
+<tr>
+<td>Single File</td>
+<td>GeoJSON</td>
+<td><code>.geojson</code></td>
+<td>Vector</td>
+</tr>
+<tr>
+<td>Single File</td>
+<td>File Geodatabase</td>
+<td><code>.gdb</code> (folder)</td>
+<td>Vector &amp; Raster</td>
+</tr>
+<tr>
+<td>Multiple Files</td>
+<td>Shapefile</td>
+<td><code>.shp</code>, <code>.shx</code>, <code>.dbf</code>, <code>.prj</code> (minimum)</td>
+<td>Vector</td>
+</tr>
+<tr>
+<td>Multiple Files</td>
+<td>ERDAS Imagine</td>
+<td><code>.img</code> + <code>.ige</code> (auxiliary)</td>
+<td>Raster</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Note for Shapefiles</p>
+<p>It is important to know that Shapefiles require 4 or more separate files to open in GIS. You will need to keep all 4 of those files together to avoid errors.</p>
+</div>
+<h4 class="look-h3" id="compression">Compression</h4>
+<p>Raster data can be <strong>compressed</strong> to reduce file size:</p>
+<ul>
+<li><strong>Lossless</strong>: Perfect quality preserved (LZW, Deflate)</li>
+<li><strong>Lossy</strong>: Some quality lost (JPEG, JPEG2000)</li>
+</ul>
+<p>For analysis, always use lossless compression!</p>
+<h4 class="look-h3" id="metadata-data-about-data">Metadata: Data About Data</h4>
+<p><strong>Metadata</strong> describes your spatial data:</p>
+<ul>
+<li><strong>What</strong>: Content description</li>
+<li><strong>When</strong>: Creation/modification dates</li>
+<li><strong>Who</strong>: Author/organization</li>
+<li><strong>Where</strong>: Geographic extent</li>
+<li><strong>Why</strong>: Purpose and use</li>
+<li><strong>How</strong>: Collection methods, accuracy</li>
+</ul>
+<p>Good metadata is essential for:</p>
+<ul>
+<li>Understanding data limitations</li>
+<li>Proper use of data</li>
+<li>Reproducibility</li>
+<li>Sharing with others</li>
+</ul>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">A shapefile is really…</p>
+<ul>
+<li>A raster image format</li>
+<li>A set of files with the same name (.shp, .shx, .dbf…)</li>
+<li>A single file</li>
+</ul>
+<p class="quiz-why">A shapefile needs several companion files kept together to work.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Discrete or continuous">
+<h2 id="discrete-vs-continuous-phenomena">Discrete vs. Continuous Phenomena</h2>
+<p>Understanding whether your data represents <strong>discrete</strong> or <strong>continuous</strong> phenomena helps you choose the right model:</p>
+<div class="grid">
+<div class="admonition topic-box">
+<h4 class="look-h3" id="discrete-phenomena">Discrete Phenomena</h4>
+<p><strong>Definition</strong>: Features with defined boundaries and distinct identities</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Buildings</li>
+<li>Roads</li>
+<li>Political boundaries</li>
+<li>Soil types (categorical)</li>
+</ul>
+<p><strong>Best Model</strong>: Usually <strong>vector</strong></p>
+</div>
+<div class="admonition topic-box">
+<h4 class="look-h3" id="continuous-phenomena">Continuous Phenomena</h4>
+<p><strong>Definition</strong>: Features that vary smoothly across space without clear boundaries</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Elevation</li>
+<li>Temperature</li>
+<li>Air pollution</li>
+<li>Rainfall</li>
+</ul>
+<p><strong>Best Model</strong>: Usually <strong>raster</strong></p>
+</div>
+</div>
+<h4 class="look-h3" id="the-gray-area">The Gray Area</h4>
+<p>Some phenomena can be represented either way:</p>
+<ul>
+<li><strong>Population density</strong>: Raster surface OR census polygons with density values</li>
+<li><strong>Vegetation</strong>: Categorical raster OR vegetation polygon types</li>
+<li><strong>Temperature</strong>: Point measurements (vector) OR interpolated surface (raster)</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Choice Depends On...</p>
+<ul>
+<li>Your analysis goals</li>
+<li>Available data</li>
+<li>Required precision</li>
+<li>Computational resources</li>
+</ul>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">Temperature across a region is best described as…</p>
+<ul>
+<li>Discrete</li>
+<li>Continuous</li>
+</ul>
+<p class="quiz-why">Temperature changes gradually everywhere, so it is a continuous phenomenon.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Wrap-up">
+<h2 id="key-takeaways">Key Takeaways</h2>
+<div class="admonition success">
+<p class="admonition-title"> Remember These Points</p>
+<ol>
+<li><strong>Two data models</strong>: Vector (discrete features) and Raster (grid cells)</li>
+<li><strong>Three vector types</strong>: Points, lines, polygons - each suited for different features</li>
+<li><strong>Attribute tables link</strong> descriptive data to spatial features</li>
+<li><strong>Choose the right format</strong>: GeoPackage for vector, GeoTIFF for raster</li>
+<li><strong>Avoid shapefiles</strong>: Use modern formats like GeoPackage</li>
+<li><strong>Discrete vs. continuous</strong>: Helps you pick the right data model</li>
+</ol>
+</div>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.28/en/docs/gentle_gis_introduction/vector_data.html">QGIS Documentation: Vector Data</a></li>
+<li><a href="https://docs.qgis.org/3.28/en/docs/gentle_gis_introduction/raster_data.html">QGIS Documentation: Raster Data</a></li>
+<li>ESRI: <a href="https://www.esri.com/arcgis-blog/products/product/imagery/raster-data-vs-vector-data-in-gis/">Vector vs Raster Data</a></li>
+</ul>
+<h2 id="lab-exercise">Lab Exercise</h2>
+<div class="admonition lab">
+<p class="admonition-title">Lab 2: Exploring Vector Data and Attribute Tables</p>
+<p>In <a href="../labs/lab02.html">Lab 2</a>, you'll:</p>
+<ul>
+<li>Load different types of vector data (points, lines, polygons)</li>
+<li>Explore attribute tables</li>
+<li>Perform basic feature selection and queries</li>
+<li>Add and edit attribute fields</li>
+<li>Experiment with symbology based on attributes</li>
+</ul>
+<p><strong>Time Required</strong>: 2-3 hours</p>
+<p><a class="md-button" download="SPR_data.zip" href="../data/lab-02/SPR_data.zip"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 32c0-17.7-14.3-32-32-32s-32 14.3-32 32v210.7l-41.4-41.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 242.7zM64 320c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64v-32c0-35.3-28.7-64-64-64h-46.9l-56.6 56.6c-31.2 31.2-81.9 31.2-113.1 0L110.9 320zm304 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48"/></svg></span> Download Lab 2 data (.zip, 603 KB)</a></p>
+<p>Vector layers from Cal Poly's Swanton Pacific Ranch, including land use, soils, streams, and parcels.</p>
+<p><a href="../labs/lab02.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Go to Lab 2</a></p>
+</div>
+<div class="review-quiz" data-title="Review Topic 2: Spatial Data Models and Formats">
+<div class="quiz" data-answer="2">
+<p class="quiz-q">Which geometry type would you use for city locations on a world map?</p>
+<ul>
+<li>Polygon</li>
+<li>Point</li>
+<li>Line</li>
+</ul>
+<p class="quiz-why">At world scale a city is a single location, so a point works best.</p>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">A satellite image is an example of which data model?</p>
+<ul>
+<li>Vector</li>
+<li>Raster</li>
+</ul>
+<p class="quiz-why">Imagery is stored as a grid of pixels (cells).</p>
+</div>
+<div class="quiz" data-answer="1">
+<p class="quiz-q">Land cover classes like forest, water and urban stored in a grid make a…</p>
+<ul>
+<li>Discrete (categorical) raster</li>
+<li>Set of vector lines</li>
+<li>Continuous raster</li>
+</ul>
+<p class="quiz-why">Each cell holds a category rather than a smoothly varying number.</p>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">What links a vector feature to its descriptive information?</p>
+<ul>
+<li>Its symbology</li>
+<li>Its record in the attribute table</li>
+<li>Its map projection</li>
+</ul>
+<p class="quiz-why">Every feature has a row of attributes in the table.</p>
+</div>
+<div class="quiz" data-answer="3">
+<p class="quiz-q">Making raster cells smaller (finer resolution) generally…</p>
+<ul>
+<li>Shows less detail and smaller files</li>
+<li>Has no effect on file size</li>
+<li>Shows more detail but makes larger files</li>
+</ul>
+<p class="quiz-why">More, smaller cells capture more detail and take more storage.</p>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">Which is best represented as a polygon?</p>
+<ul>
+<li>A hiking trail</li>
+<li>A lake</li>
+<li>A fire hydrant</li>
+</ul>
+<p class="quiz-why">A lake has an area with a boundary; hydrants are points and trails are lines.</p>
+</div>
+</div>
+</section>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+      
+        <script src="../assets/lesson.js?v=d16f9904"></script>
+      
+    
+  </body>
+</html>

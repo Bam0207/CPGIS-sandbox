@@ -1,0 +1,2695 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An open-source course for learning GIS fundamentals">
+      
+      
+        <meta name="author" content="Dr. Aakash Ahamed">
+      
+      
+        <link rel="canonical" href="https://bam0207.github.io/CPGIS-sandbox/topics/01-what-is-gis.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="02-spatial-data-models.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>1. What is GIS? - Introduction to Geographic Information Systems</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans 3";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+      <link rel="stylesheet" href="../assets/extra.css?v=96dc9ac4">
+    
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&family=IM+Fell+English+SC&display=swap">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#topic-1-what-is-gis-why-is-gis-important" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Introduction to Geographic Information Systems" class="md-header__button md-logo" aria-label="Introduction to Geographic Information Systems" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introduction to Geographic Information Systems
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. What is GIS?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Bam0207/CPGIS-sandbox" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CPGIS-sandbox
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../gallery.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Gallery
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../getting-started/overview.html" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="index.html" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../labs/index.html" class="md-tabs__link">
+          
+  
+  
+  Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../projects/overview.html" class="md-tabs__link">
+          
+  
+  
+  Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Introduction to Geographic Information Systems" class="md-nav__button md-logo" aria-label="Introduction to Geographic Information Systems" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introduction to Geographic Information Systems
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Bam0207/CPGIS-sandbox" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CPGIS-sandbox
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gallery.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gallery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/software-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/storage-and-file-management.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage and File Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/resources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. What is GIS?
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="01-what-is-gis.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. What is GIS?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-geographic-information-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is Geographic Information Systems?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-five-components-of-gis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Five Components of GIS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-is-gis-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why is GIS Important?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fundamental-spatial-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fundamental Spatial Concepts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brief-history-of-gis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brief History of GIS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types-of-geographic-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types of Geographic Questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#career-opportunities-in-gis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Career Opportunities in GIS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab Exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="02-spatial-data-models.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Spatial Data Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="03-coordinate-systems.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Coordinate Systems & Projections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="04-data-creation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Data Creation & Editing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="05-table-management.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Table Management & Joins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="06-vector-geoprocessing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Vector Geoprocessing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="07-field-data-gps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Field Data & GPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="08-raster-data-dems.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Raster Data & DEMs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="09-raster-analysis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Raster Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="10-remote-sensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Remote Sensing Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="11-interpolation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Interpolation & Zonal Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="12-workflow-design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Workflow Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="13-advanced-topics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Advanced Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="14-modern-mapmaking.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Modern Mapmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="15-synthesis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Synthesis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All labs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1 - First Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 - Vector Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Projections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab04.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 - Data Creation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab05.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 5 - Joins & Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab06.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 6 - Vector Geoprocessing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab07.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 7 - GPS Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab08.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 8 - Terrain Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab09.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 9 - Raster Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab10.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 10 - Remote Sensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab11.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 11 - Interpolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/lab12.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 12 - Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/project0.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project 0 - Thinking Spatially
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/project1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project 1 - Mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/project2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project 2 - Vector Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/project3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project 3 - Raster Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/project4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project 4 - Remote Sensing & Modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/final-project.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-geographic-information-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is Geographic Information Systems?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-five-components-of-gis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Five Components of GIS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-is-gis-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why is GIS Important?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fundamental-spatial-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fundamental Spatial Concepts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brief-history-of-gis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brief History of GIS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types-of-geographic-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types of Geographic Questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#career-opportunities-in-gis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Career Opportunities in GIS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab Exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+  
+  
+
+
+<div class="topic-head">
+<div class="topic-head__title">
+<h1 id="topic-1-what-is-gis-why-is-gis-important">Topic 1: What is GIS? Why is GIS Important?</h1>
+</div>
+<div class="topic-head__intro">
+<p>Geographic Information Systems (GIS) are powerful tools that allow us to capture, store, analyze, and visualize spatial data. But what exactly <em>is</em> GIS, and why has it become so essential in our modern world?</p>
+</div>
+</div>
+<div class="lesson" data-finish="index.html" data-topic="1">
+<section class="lesson-step" data-step="Where?">
+<h2 id="what-is-geographic-information-systems">What is Geographic Information Systems?</h2>
+<div class="admonition definition">
+<p class="admonition-title">Definition</p>
+<p><strong>Geographic Information System (GIS)</strong> is a computer-based system designed to capture, store, manipulate, analyze, manage, and visualize all types of geographical or spatial data.</p>
+</div>
+<p>At its core, GIS answers one fundamental question: <strong>"Where?"</strong></p>
+<ul>
+<li>Where are things located?</li>
+<li>Where should we build this facility?</li>
+<li>Where is the disease spreading?</li>
+<li>Where are the resources we need?</li>
+</ul>
+<figure>
+<p><img alt="Five stacked map layers of the same area: places, roads, water, elevation and land cover" src="../images/topic-images/topic-01/gis-layers.svg" width="480" />
+  </p>
+<figcaption>A GIS stores each kind of information as its own layer. Stacking the layers shows how they relate.</figcaption>
+</figure>
+<h4 class="look-h3" id="the-power-of-where">The Power of "Where"</h4>
+<p>Many of the world's most pressing challenges have a geographic component:</p>
+<div class="grid cards">
+<ul>
+<li>
+<p>🌡️ <strong>Climate Change</strong></p>
+<p>Tracking temperature changes, sea level rise, habitat loss</p>
+</li>
+<li>
+<p>🏥 <strong>Public Health</strong></p>
+<p>Disease mapping, healthcare accessibility, pandemic response</p>
+</li>
+<li>
+<p>🏙️ <strong>Urban Planning</strong></p>
+<p>Land use optimization, transportation networks, zoning</p>
+</li>
+<li>
+<p>🌾 <strong>Agriculture</strong></p>
+<p>Precision farming, yield prediction, soil mapping</p>
+</li>
+<li>
+<p>🔥 <strong>Emergency Response</strong></p>
+<p>Disaster management, evacuation routes, resource allocation</p>
+</li>
+<li>
+<p>🌲 <strong>Conservation</strong></p>
+<p>Habitat monitoring, biodiversity tracking, protected areas</p>
+</li>
+</ul>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">Which of these is a question GIS is built to answer?</p>
+<ul>
+<li>What year was this photo taken?</li>
+<li>Where is the disease spreading?</li>
+<li>How many pages is this report?</li>
+</ul>
+<p class="quiz-why">GIS is built around location. A disease spreading is about where cases are and how they move across space.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Five components">
+<h2 id="the-five-components-of-gis">The Five Components of GIS</h2>
+<p>A complete GIS consists of five key components working together:</p>
+<div class="ring" data-title="GIS">
+<div class="ring-part" data-icon="🗄️">
+<h4 class="look-h3" id="data">Data</h4>
+<p>The foundation of GIS - spatial and attribute information about features on Earth:</p>
+<ul>
+<li><strong>Spatial data</strong>: Locations, shapes, and relationships (where things are)</li>
+<li><strong>Attribute data</strong>: Characteristics and properties (what things are)</li>
+</ul>
+</div>
+<div class="ring-part" data-icon="👥">
+<h4 class="look-h3" id="people">People</h4>
+<p>GIS specialists, analysts, developers, and users who:</p>
+<ul>
+<li>Design GIS applications</li>
+<li>Manage spatial databases</li>
+<li>Perform spatial analysis</li>
+<li>Make decisions based on GIS outputs</li>
+</ul>
+</div>
+<div class="ring-part" data-icon="⚙️">
+<h4 class="look-h3" id="methods">Methods</h4>
+<p>Procedures and workflows for:</p>
+<ul>
+<li>Data collection and processing</li>
+<li>Spatial analysis techniques</li>
+<li>Cartographic design principles</li>
+<li>Quality control and validation</li>
+</ul>
+</div>
+<div class="ring-part" data-icon="💻">
+<h4 class="look-h3" id="hardware">Hardware</h4>
+<p>Physical computing equipment:</p>
+<ul>
+<li>Desktop computers and workstations</li>
+<li>Servers for data storage and processing</li>
+<li>GPS receivers and field devices</li>
+<li>Drones and satellite platforms</li>
+<li>Mobile devices</li>
+</ul>
+</div>
+<div class="ring-part" data-icon="📦">
+<h4 class="look-h3" id="software">Software</h4>
+<p>Applications that provide GIS functionality:</p>
+<ul>
+<li>Desktop GIS (ArcGIS Pro, QGIS)</li>
+<li>Web GIS (ArcGIS Online, Google Earth Engine)</li>
+<li>Programming libraries (GDAL, Shapely, GeoPandas)</li>
+<li>Database management systems (PostgreSQL/PostGIS)</li>
+</ul>
+</div>
+</div>
+<script src="../assets/ring.js?v=7c05319c"></script>
+<div class="admonition tip">
+<p class="admonition-title">All Five Components Required</p>
+<p>A true GIS requires all five components. Software alone is not GIS - you need data, trained people, proper methods, and hardware to create a functional system.</p>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">A field crew collects points with GPS receivers. The receivers are which component?</p>
+<ul>
+<li>Data</li>
+<li>Hardware</li>
+<li>Methods</li>
+<li>Software</li>
+</ul>
+<p class="quiz-why">GPS receivers are physical equipment, so they are hardware. The points they record become data.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Why it matters">
+<h2 id="why-is-gis-important">Why is GIS Important?</h2>
+<figure>
+<p><img alt="Animated world map showing snow cover and vegetation changing from January to December" src="../images/topic-images/topic-01/earth-seasons-nasa.gif" width="640" />
+  </p>
+<figcaption>GIS helps us monitor our planet. Watch the snow and vegetation change through the year. Imagery: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Blue Marble: Next Generation</a>.</figcaption>
+</figure>
+<h4 class="look-h3" id="gis-in-everyday-life">GIS in Everyday Life</h4>
+<p>You interact with GIS more than you might think:</p>
+<div class="grid cards">
+<ul>
+<li>
+<p>🗺️ <strong>Navigation</strong></p>
+<p>Google Maps, Waze, GPS devices use GIS to route you efficiently</p>
+</li>
+<li>
+<p>🌤️ <strong>Weather</strong></p>
+<p>Forecasts combine GIS with meteorological data</p>
+</li>
+<li>
+<p>🏡 <strong>Real Estate</strong></p>
+<p>Zillow and Redfin use GIS for property searches and valuations</p>
+</li>
+<li>
+<p>🚗 <strong>Ride Sharing</strong></p>
+<p>Uber/Lyft optimize routes and match drivers to riders</p>
+</li>
+<li>
+<p>📦 <strong>Delivery</strong></p>
+<p>Amazon and FedEx use GIS for logistics and tracking</p>
+</li>
+<li>
+<p>🚨 <strong>Emergency Services</strong></p>
+<p>911 systems use GIS to dispatch help quickly</p>
+</li>
+</ul>
+</div>
+<h4 class="look-h3" id="gis-across-disciplines">GIS Across Disciplines</h4>
+<p>GIS tools can be incorporated into nearly every discipline in some way. While the four fields below are some of the most common users of GIS, these technologies also have the potential to streamline data sharing across agencies, scales, and sectors.</p>
+<div class="grid">
+<div class="admonition topic-box">
+<h4 class="look-h3" id="environmental-science">Environmental Science</h4>
+<ul>
+<li>Habitat modeling and species distribution</li>
+<li>Water quality monitoring</li>
+<li>Climate change impacts</li>
+<li>Forest inventory and change detection</li>
+</ul>
+</div>
+<div class="admonition topic-box">
+<h4 class="look-h3" id="public-health">Public Health</h4>
+<ul>
+<li>Disease outbreak tracking (COVID-19, Ebola)</li>
+<li>Healthcare accessibility analysis</li>
+<li>Environmental health risk assessment</li>
+<li>Social determinants of health mapping</li>
+</ul>
+</div>
+<div class="admonition topic-box">
+<h4 class="look-h3" id="business-marketing">Business &amp; Marketing</h4>
+<ul>
+<li>Site selection for new stores</li>
+<li>Customer demographic analysis</li>
+<li>Delivery route optimization</li>
+<li>Market penetration studies</li>
+</ul>
+</div>
+<div class="admonition topic-box">
+<h4 class="look-h3" id="natural-resources">Natural Resources</h4>
+<ul>
+<li>Timber harvest planning</li>
+<li>Wildlife corridor identification</li>
+<li>Watershed management</li>
+<li>Agricultural yield optimization</li>
+</ul>
+</div>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Think About It</p>
+<p>What field are you studying or interested in? Think of one question in that field that depends on <em>where</em> something happens. How could GIS help answer it?</p>
+</div>
+<h4 class="look-h3" id="gis-in-action">GIS in Action</h4>
+<p><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" /></p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div id="map" style="height: 400px; margin: 20px 0;"></div>
+<script>
+// Initialize map
+var map = L.map('map').setView([37.0902, -95.7129], 4);
+
+// Add basemap
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+// Add sample markers for GIS applications
+var applications = [
+    {
+        coords: [37.7749, -122.4194],
+        title: "San Francisco",
+        description: "Urban Planning: Smart city initiatives use GIS for traffic management and public services"
+    },
+    {
+        coords: [28.5383, -81.3792],
+        title: "Florida",
+        description: "Emergency Management: Hurricane tracking and evacuation route planning"
+    },
+    {
+        coords: [44.9778, -93.2650],
+        title: "Minneapolis",
+        description: "Public Health: GIS used to analyze food desert accessibility"
+    },
+    {
+        coords: [40.7128, -74.0060],
+        title: "New York",
+        description: "Real Estate: Property valuation and market analysis with spatial data"
+    }
+];
+
+applications.forEach(function(app) {
+    L.marker(app.coords)
+        .bindPopup("<b>" + app.title + "</b><br>" + app.description)
+        .bindTooltip(app.title, {permanent: true, direction: 'right', offset: [10, 0] })
+        .addTo(map);
+});
+</script>
+<p><em>Click on the markers to see GIS applications in different cities</em></p>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">Mapping evacuation routes before a wildfire is an example of GIS in which field?</p>
+<ul>
+<li>Agriculture</li>
+<li>Emergency response</li>
+<li>Real estate</li>
+</ul>
+<p class="quiz-why">Evacuation routes are planned so people can get out safely when disaster strikes: emergency response.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Spatial thinking">
+<h2 id="fundamental-spatial-concepts">Fundamental Spatial Concepts</h2>
+<p>Three fundamental ways we describe geography:</p>
+<div class="pic-cards">
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-location.svg" alt=""><strong>Location</strong><p>Where something is. <b>Absolute</b>: exact coordinates (34.0522° N, 118.2437° W). <b>Relative</b>: "near downtown", "west of the river".</p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-direction.svg" alt=""><strong>Direction</strong><p>Which way. Cardinal directions (N, S, E, W), bearings from 0 to 360°, or "towards the coast".</p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-space.svg" alt=""><strong>Space</strong><p>How far and how much: distances between features, the area of regions, extent and scale.</p></figure>
+</div>
+<h4 class="look-h3" id="the-geographic-perspective">The Geographic Perspective</h4>
+<p>Thinking geographically means:</p>
+<div class="grid cards">
+<ul>
+<li><strong>Recognizing patterns</strong> in the distribution of phenomena</li>
+<li><strong>Understanding relationships</strong> between features and their environment</li>
+<li><strong>Analyzing processes</strong> that operate across space</li>
+<li><strong>Making predictions</strong> about future spatial patterns</li>
+</ul>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Example: Coffee Shop Location</p>
+<p>Choosing where to open a coffee shop requires geographic thinking:</p>
+<ul>
+<li><strong>Location</strong>: Where are potential customers? (demographics)</li>
+<li><strong>Direction</strong>: How do people travel? (commute patterns)</li>
+<li><strong>Space</strong>: What area can the shop serve? (drive time zones)</li>
+<li><strong>Competition</strong>: Where are other coffee shops? (proximity analysis)</li>
+<li><strong>Context</strong>: What else is nearby? (complementary businesses)</li>
+</ul>
+</div>
+<div class="quiz" data-answer="3">
+<p class="quiz-q">A city wants to know whether its parks are within a 10-minute walk of most homes. Which spatial concept is this mostly about?</p>
+<ul>
+<li>Direction</li>
+<li>Absolute location</li>
+<li>Space (distance and area)</li>
+</ul>
+<p class="quiz-why">Walking time to a park is about distance and the area each park serves, which is space.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="History">
+<h2 id="brief-history-of-gis">Brief History of GIS</h2>
+<p>Scroll, swipe or tap a year to travel through time.</p>
+<div class="tl-scroll">
+<figure class="tl-card" data-year="1854"><img src="../images/topic-images/topic-01/snow-cholera-map-1854.png" alt="John Snow's 1854 cholera map of London" loading="lazy"><figcaption><strong>1854</strong>John Snow maps cholera deaths in London. They cluster around the Broad Street pump, pointing to contaminated water: an early example of disease mapping.<small>Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg">Wikimedia Commons</a>.</small></figcaption></figure>
+<figure class="tl-card" data-year="1960s"><img src="../images/topic-images/topic-01/timeline-1960s.svg" alt="Room-sized computers printing a map" loading="lazy"><figcaption><strong>1960s</strong>Computer mapping begins at Harvard, and Canada builds the first operational GIS (CGIS) to inventory its land.</figcaption></figure>
+<figure class="tl-card" data-year="1980s"><img src="../images/topic-images/topic-01/timeline-1980s.svg" alt="A desktop computer showing a map" loading="lazy"><figcaption><strong>1980s</strong>Desktop GIS arrives (ArcInfo, GRASS). Mapping moves from huge machines onto office computers.</figcaption></figure>
+<figure class="tl-card" data-year="1990s"><img src="../images/topic-images/topic-01/timeline-1990s.svg" alt="A handheld GPS receiver and a satellite" loading="lazy"><figcaption><strong>1990s</strong>GPS becomes publicly available, so anyone can record exact locations in the field.</figcaption></figure>
+<figure class="tl-card" data-year="2000s"><img src="../images/topic-images/topic-01/timeline-2000s.svg" alt="A web browser showing a map with a pin" loading="lazy"><figcaption><strong>2000s</strong>Google Maps changes web mapping. Maps become something everyone uses every day.</figcaption></figure>
+<figure class="tl-card" data-year="2010s"><img src="../images/topic-images/topic-01/timeline-2010s.svg" alt="A phone map syncing to the cloud" loading="lazy"><figcaption><strong>2010s</strong>Cloud GIS and mobile mapping take off. Data is collected and shared from phones in real time.</figcaption></figure>
+<figure class="tl-card" data-year="2020s"><img src="../images/topic-images/topic-01/timeline-2020s.svg" alt="Satellites scanning the land below" loading="lazy"><figcaption><strong>2020s</strong>AI and machine learning meet huge streams of satellite data for near real-time analysis.</figcaption></figure>
+</div>
+<div class="quiz" data-answer="1">
+<p class="quiz-q">What did John Snow's 1854 map help show?</p>
+<ul>
+<li>That cholera deaths clustered around one water pump</li>
+<li>That cholera spread through the air</li>
+<li>That London's roads were too crowded</li>
+</ul>
+<p class="quiz-why">The deaths clustered around the Broad Street pump, which pointed to contaminated water as the cause.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Kinds of questions">
+<h2 id="types-of-geographic-questions">Types of Geographic Questions</h2>
+<p>GIS helps answer five fundamental types of questions:</p>
+<div class="pic-cards">
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-q-location.svg" alt=""><strong>1. Location</strong><p>What is at this location?<em>What land cover is at these coordinates?</em></p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-q-condition.svg" alt=""><strong>2. Condition</strong><p>Where does X exist?<em>Where are all the wetlands in this county?</em></p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-q-trend.svg" alt=""><strong>3. Trend</strong><p>What has changed over time?<em>How has urban sprawl changed over 20 years?</em></p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-q-pattern.svg" alt=""><strong>4. Pattern</strong><p>What spatial patterns exist?<em>Are crimes clustered near certain features?</em></p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-q-modeling.svg" alt=""><strong>5. Modeling</strong><p>What if?<em>What would flood if sea level rose 2 meters?</em></p></figure>
+</div>
+<figure>
+<p><img alt="Animated satellite images of the Aral Sea shrinking from 2000 to 2011" src="../images/topic-images/topic-01/aral-sea-2000-2011-nasa.gif" width="480" />
+  </p>
+<figcaption>The Aral Sea shrinking from 2000 to 2011. The thin black line is the approximate 1960 shoreline. Images: <a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/">NASA Earth Observatory</a>.</figcaption>
+</figure>
+<div class="quiz" data-answer="3">
+<p class="quiz-q">"Are crime reports clustered near certain features?" is which kind of question?</p>
+<ul>
+<li>Location</li>
+<li>Trend</li>
+<li>Pattern</li>
+<li>Modeling</li>
+</ul>
+<p class="quiz-why">Clustering is about how things are arranged across space, so it is a pattern question.</p>
+</div>
+</section>
+<section class="lesson-step" data-step="Wrap-up">
+<h2 id="career-opportunities-in-gis">Career Opportunities in GIS</h2>
+<p>GIS skills are in high demand across many sectors:</p>
+<div class="grid cards">
+<ul>
+<li>
+<p>🏛️ <strong>Government</strong></p>
+<p>Urban planning, environmental protection. <em>GIS Analyst, Cartographer</em></p>
+</li>
+<li>
+<p>🏢 <strong>Private Sector</strong></p>
+<p>Tech companies, consulting, engineering. <em>GIS Developer, Spatial Data Scientist</em></p>
+</li>
+<li>
+<p>🎓 <strong>Academia</strong></p>
+<p>Research, education. <em>Research Scientist, Professor</em></p>
+</li>
+<li>
+<p>🌳 <strong>Non-profit</strong></p>
+<p>Conservation, international development. <em>GIS Specialist, Program Manager</em></p>
+</li>
+<li>
+<p>🚀 <strong>Emerging Fields</strong></p>
+<p>Autonomous vehicles, drone mapping, AR/VR. <em>Geospatial Engineer, UAV Analyst</em></p>
+</li>
+</ul>
+</div>
+<p><strong>Average Salary Range</strong>: $50,000 - $100,000+ (varies by experience and specialization)</p>
+<h2 id="key-takeaways">Key Takeaways</h2>
+<div class="admonition success">
+<p class="admonition-title">✅ Remember These Points</p>
+<ol>
+<li><strong>GIS is more than software</strong> - it's a system of data, people, methods, hardware, and software</li>
+<li><strong>"Where?" is the fundamental question</strong> - geography matters for most decisions</li>
+<li><strong>GIS is everywhere</strong> - you use it daily without realizing it</li>
+<li><strong>Spatial thinking is powerful</strong> - the geographic perspective reveals patterns and relationships</li>
+<li><strong>GIS skills are valuable</strong> - high demand across many industries</li>
+</ol>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">True or false: a GIS is just mapping software.</p>
+<ul>
+<li>True</li>
+<li>False</li>
+</ul>
+<p class="quiz-why">False. Software is one of five components, alongside data, people, methods and hardware.</p>
+</div>
+<h4 class="look-h3" id="further-reading">Further Reading</h4>
+<ul>
+<li><a href="https://www.esri.com/en-us/what-is-gis/overview">ESRI: What is GIS?</a></li>
+<li><a href="https://www.usgs.gov/faqs/what-geographic-information-system-gis">USGS: What is a Geographic Information System?</a></li>
+<li>Watch: <a href="https://www.youtube.com/watch?v=YSuRw6-kVuY">What is GIS? (YouTube)</a></li>
+</ul>
+<h2 id="lab-exercise">Lab Exercise</h2>
+<div class="admonition lab">
+<p class="admonition-title">Lab 1: Creating Your First Map</p>
+<p>In <a href="../labs/lab01.html">Lab 1</a>, you'll:</p>
+<ul>
+<li>Install and explore GIS software (QGIS or ArcGIS Pro)</li>
+<li>Load your first spatial dataset</li>
+<li>Navigate the map interface</li>
+<li>Create and export a simple map</li>
+</ul>
+<p><strong>Time Required</strong>: 2-3 hours</p>
+<p><a href="../labs/lab01.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Go to Lab 1</a></p>
+</div>
+<div class="review-quiz" data-title="Review Topic 1: What is GIS?">
+<div class="quiz" data-answer="3">
+<p class="quiz-q">Which of these is <em>not</em> one of the five components of a GIS?</p>
+<ul>
+<li>Data</li>
+<li>People</li>
+<li>The internet</li>
+<li>Methods</li>
+</ul>
+<p class="quiz-why">The five components are data, people, methods, hardware and software. The internet is useful but not one of them.</p>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">34.0522° N, 118.2437° W is an example of…</p>
+<ul>
+<li>Relative location</li>
+<li>Absolute location</li>
+<li>Direction</li>
+</ul>
+<p class="quiz-why">Exact coordinates give an absolute location. "Near downtown" would be relative.</p>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">"How much has the Aral Sea shrunk since 2000?" is which kind of geographic question?</p>
+<ul>
+<li>Location</li>
+<li>Trend</li>
+<li>Modeling</li>
+</ul>
+<p class="quiz-why">It asks what changed over time, so it is a trend question.</p>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">What was the first operational GIS?</p>
+<ul>
+<li>Google Maps</li>
+<li>The Canada Geographic Information System (CGIS)</li>
+<li>ArcInfo</li>
+</ul>
+<p class="quiz-why">Canada built CGIS in the 1960s to inventory its land. ArcInfo came in the 1980s and Google Maps in the 2000s.</p>
+</div>
+<div class="quiz" data-answer="3">
+<p class="quiz-q">"What would flood if sea level rose 2 meters?" is which kind of question?</p>
+<ul>
+<li>Pattern</li>
+<li>Condition</li>
+<li>Modeling</li>
+</ul>
+<p class="quiz-why">A "what if" scenario is a modeling question.</p>
+</div>
+<div class="quiz" data-answer="2">
+<p class="quiz-q">Which best describes thinking geographically?</p>
+<ul>
+<li>Memorizing place names</li>
+<li>Looking for patterns and relationships across space</li>
+<li>Drawing maps by hand</li>
+</ul>
+<p class="quiz-why">The geographic perspective is about patterns, relationships and processes across space.</p>
+</div>
+</div>
+</section>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+      
+        <script src="../assets/lesson.js?v=d16f9904"></script>
+      
+    
+  </body>
+</html>
