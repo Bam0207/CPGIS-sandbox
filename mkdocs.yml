@@ -93,6 +93,7 @@ nav:
     - Storage and File Management: getting-started/storage-and-file-management.md
     - Resources: getting-started/resources.md
   - Topics:
+    - All topics: topics/index.md
     - 1. What is GIS?: topics/01-what-is-gis.md
     - 2. Spatial Data Models: topics/02-spatial-data-models.md
     - 3. Coordinate Systems & Projections: topics/03-coordinate-systems.md

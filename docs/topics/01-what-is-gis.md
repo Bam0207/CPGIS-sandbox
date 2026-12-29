@@ -17,7 +17,7 @@ Geographic Information Systems (GIS) are powerful tools that allow us to capture
     - Recognize GIS applications in everyday life
     - Understand basic spatial thinking concepts
 
-<div class="lesson" markdown>
+<div class="lesson" data-topic="1" data-finish="index.html" markdown>
 
 <section class="lesson-step" data-step="Where?" markdown>
 
@@ -506,12 +506,6 @@ GIS skills are in high demand across many sectors:
     **Time Required**: 2-3 hours
     
     [:octicons-arrow-right-24: Go to Lab 1](../labs/lab01.md)
-
-#### Next Topic { .look-h3 }
-
-Now that you understand what GIS is, let's explore how spatial data is represented:
-
-[:octicons-arrow-right-24: Topic 2: Spatial Data Models](02-spatial-data-models.md)
 
 </section>
 
