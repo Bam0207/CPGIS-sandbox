@@ -82,7 +82,7 @@ extra_javascript:
 extra_css:
   - https://unpkg.com/leaflet@1.9.4/dist/leaflet.css
   - assets/extra.css
-  - https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&display=swap
+  - https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&family=IM+Fell+English+SC&display=swap
 
 nav:
   - Home: index.md

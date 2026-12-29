@@ -592,29 +592,6 @@
 
 /* ---------- Step-by-step lessons (assets/lesson.js) ---------- */
 .lesson.is-ready > .lesson-step[hidden] { display: none; }
-.lesson-walk {
-  position: relative; height: 7.6rem; margin: 0;
-  border: 2px solid #3a2416; border-radius: 14px; background: #a9d86e; overflow: hidden;
-}
-.lesson-walk__art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lesson-walk__done { transition: opacity .3s ease; }
-.lesson-station {
-  position: absolute; transform: translate(-50%, -1.15rem);
-  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
-  background: none; border: 0; padding: 0; cursor: pointer; font: inherit;
-}
-.lesson-station__dot {
-  width: 1.9rem; height: 1.9rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 0.8rem; border: 2.5px solid #3a2416; background: #fbf6e9; color: #3a2416;
-}
-.lesson-station.is-done .lesson-station__dot { background: #BD8B13; color: #fff; }
-.lesson-station.is-current .lesson-station__dot { width: 2.2rem; height: 2.2rem; background: #154734; color: #fff; box-shadow: 0 0 0 4px #F8E08E; }
-.lesson-station__label {
-  background: #fbf6e9; border: 1.5px solid #3a2416; border-radius: 5px; padding: 0 0.4rem;
-  font-family: "Patrick Hand SC", "Patrick Hand", cursive; font-size: 0.8rem; line-height: 1.5; color: #3a2416; white-space: nowrap;
-}
-.lesson-station:focus-visible .lesson-station__dot { outline: 3px solid #154734; outline-offset: 3px; }
-.lesson-walk__sheep { position: absolute; transition: left .5s ease, top .5s ease; pointer-events: none; }
 .lesson-count { margin: 0.25rem 0 0; text-align: right; font-size: 0.75rem; font-weight: 700; color: #5d6b61; }
 .lesson-step > h2:first-child { margin-top: 0.4rem; }
 
@@ -647,19 +624,6 @@
 .lesson-btn--next:hover { background: #154734; border-color: #154734; color: #fff; }
 [data-md-color-scheme="slate"] .lesson-btn--back { border-color: #9fc2ac; color: #d9e6dd; }
 
-/* Timeline: <div class="timeline"><div class="tl-item"><strong>1854</strong><span>…</span></div>…</div> */
-.md-typeset .timeline { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 0.8rem; margin: 1.4rem 0; }
-.md-typeset .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.5rem; height: 3px; background: #BD8B13; }
-.md-typeset .tl-item { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding-top: 1.6rem; font-size: 0.75rem; line-height: 1.4; }
-.md-typeset .tl-item::before { content: ""; position: absolute; top: 0; left: 0; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--md-default-bg-color); border: 3px solid #154734; box-sizing: border-box; }
-.md-typeset .tl-item strong { font-size: 0.95rem; color: var(--md-primary-fg-color); }
-
-@media (prefers-reduced-motion: reduce) { .lesson-walk__sheep, .lesson-walk__done { transition: none; } }
-@media screen and (max-width: 44.9375em) {
-  .lesson-walk { height: 6.5rem; }
-  .lesson-station__label { display: none; }
-  .lesson-station.is-current .lesson-station__label { display: block; }
-}
 
 /* Lesson layout like mockup A: pinned walk, reading card left, question right, steps slide sideways */
 .lesson-bar {
@@ -673,7 +637,7 @@
   min-width: 0; padding: 0.6rem 1.6rem 1.2rem; background: var(--md-default-bg-color);
   border: 2px solid #154734; border-radius: 14px; box-shadow: 4px 5px 0 rgba(21, 71, 52, .15);
 }
-.lesson-side { position: sticky; top: 12.8rem; display: flex; flex-direction: column; }
+.lesson-side { position: sticky; top: calc(2.4rem + var(--cp-bar, 11rem)); display: flex; flex-direction: column; }
 .md-typeset .lesson-side .quiz { margin: 0; }
 .lesson-side .lesson-nav { border-top: 0; margin-top: 0.8rem; padding-top: 0; }
 .lesson-side .lesson-btn--next { flex: 1; }
@@ -689,3 +653,92 @@
 }
 .lesson-main > h2:first-child, .md-typeset .lesson-main > h2:first-child { margin-top: 0.6rem; }
 .lesson-main h2[tabindex="-1"]:focus { outline: none; }
+
+/* Storybook progress walk (SVG drawn by lesson.js) */
+.lesson-walk {
+  position: relative; width: 100%; aspect-ratio: 1200 / 170; overflow: hidden;
+  border: 2.5px solid #3a2416; border-radius: 16px; background: #b6dd7c;
+  box-shadow: 0 3px 0 rgba(58, 36, 22, .18);
+}
+.lesson-walk__art { display: block; width: 100%; height: 100%; }
+.lesson-walk__done { transition: opacity .4s ease; }
+.lesson-station { cursor: pointer; outline: none; }
+.lesson-station__lift { transition: transform .2s ease; }
+.lesson-station:hover .lesson-station__lift, .lesson-station:focus-visible .lesson-station__lift { transform: translateY(-3px); }
+.lesson-station__coin { fill: #fbf6e9; transition: fill .3s ease; }
+.lesson-station__num { font-family: "IM Fell English SC", Georgia, serif; font-size: 17px; font-weight: 700; fill: #3a2416; }
+.lesson-station__check { display: none; }
+.lesson-station__ring { opacity: 0; }
+.lesson-station.is-done .lesson-station__coin { fill: #d9a22b; }
+.lesson-station.is-done .lesson-station__num { display: none; }
+.lesson-station.is-done .lesson-station__check { display: inline; }
+.lesson-station.is-current .lesson-station__coin { fill: #154734; }
+.lesson-station.is-current .lesson-station__num { fill: #fff; }
+.lesson-station.is-current .lesson-station__ring { opacity: 1; animation: cp-ring 2.4s ease-in-out infinite; transform-origin: 0 0; }
+@keyframes cp-ring { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: .55; } }
+.lesson-station__tag text { font-family: "Patrick Hand SC", "Patrick Hand", cursive; font-size: 15px; fill: #fbf6e9; letter-spacing: .02em; }
+.lesson-station:not(.is-current):not(:hover) .lesson-station__tag path { fill: #2a5a43; }
+.lesson-station:focus-visible .lesson-station__coin { stroke: #F6B04A; stroke-width: 4; }
+.lesson-walk__sheep { transition: transform .7s cubic-bezier(.45, .05, .35, 1); pointer-events: none; }
+.lesson-walk__hop { animation: cp-graze 3s ease-in-out infinite; }
+@keyframes cp-graze { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+/* Picture timeline: scroll sideways through postcards */
+.md-typeset .tl-scroll { margin: 1.2rem 0 1.6rem; }
+.tl-rail { position: relative; display: flex; justify-content: space-between; gap: 0.3rem; margin: 0 0 0.9rem; }
+.tl-rail::before, .tl-rail__fill { content: ""; position: absolute; left: 0.9rem; right: 0.9rem; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: #e2d6b8; }
+.tl-rail__fill { right: auto; width: 0; background: #BD8B13; transition: width .35s ease; max-width: calc(100% - 1.8rem); }
+.tl-chip {
+  position: relative; z-index: 1; padding: 0.15rem 0.5rem; border-radius: 999px; cursor: pointer;
+  border: 2px solid #3a2416; background: #fbf6e9; color: #3a2416; font-family: inherit; font-weight: 700; font-size: 0.62rem; line-height: 1.4;
+  transition: background .2s, color .2s, transform .2s;
+}
+.tl-chip.is-past { background: #f3dfa8; }
+.tl-chip.is-current { background: #154734; color: #fff; transform: scale(1.12); box-shadow: 0 0 0 3px #F8E08E; }
+.tl-stage { position: relative; display: flex; align-items: center; gap: 0.4rem; }
+.tl-track {
+  display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: 0.6rem 15% 1rem; scroll-padding: 0 15%; scrollbar-width: none; flex: 1; min-width: 0;
+}
+.tl-track::-webkit-scrollbar { display: none; }
+.md-typeset .tl-card {
+  flex: 0 0 100%; scroll-snap-align: center; margin: 0; padding: 0.55rem 0.55rem 0.8rem; cursor: pointer;
+  background: #fffdf6; border: 2px solid #3a2416; border-radius: 10px; box-shadow: 3px 4px 0 rgba(58, 36, 22, .15);
+  transform: scale(.9) rotate(-1deg); opacity: .55; transition: transform .35s ease, opacity .35s ease;
+}
+.md-typeset .tl-card:nth-child(even) { transform: scale(.9) rotate(1deg); }
+.md-typeset .tl-card.is-current { transform: none; opacity: 1; cursor: default; }
+.md-typeset .tl-card img { display: block; width: 100%; aspect-ratio: 36 / 23; object-fit: cover; border-radius: 6px; border: 1px solid #d9ccb0; background: #fbf6e9; }
+.md-typeset .tl-card figcaption { margin: 0.6rem 0.2rem 0; text-align: left; font-style: normal; font-size: 0.72rem; line-height: 1.45; max-width: none; }
+.md-typeset .tl-card figcaption strong { display: block; font-family: "IM Fell English SC", Georgia, serif; font-size: 1.25rem; line-height: 1.1; color: #154734; margin-bottom: 0.2rem; }
+.md-typeset .tl-card figcaption small { display: block; margin-top: 0.3rem; color: #7a6f5c; font-size: 0.6rem; }
+.tl-arrow {
+  flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid #3a2416; cursor: pointer;
+  background: #F8E08E; color: #154734; font-family: inherit; font-weight: 800; font-size: 1.1rem; line-height: 1; display: flex; align-items: center; justify-content: center;
+}
+.tl-arrow:disabled { opacity: .3; cursor: default; }
+.tl-scroll:not(.is-ready) .tl-card { opacity: 1; transform: none; }
+
+/* Concept cards with drawn pictures */
+.md-typeset .pic-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+.md-typeset .pic-card {
+  margin: 0; padding: 0.6rem 0.8rem 0.8rem; text-align: center; border: 2px solid #3a2416; border-radius: 12px;
+  background: #fffdf6; box-shadow: 3px 4px 0 rgba(58, 36, 22, .12); transition: transform .2s ease;
+}
+.md-typeset .pic-card:hover { transform: translateY(-3px) rotate(-.5deg); }
+.md-typeset .pic-card img { width: 6rem; height: auto; margin: 0 auto 0.2rem; display: block; }
+.md-typeset .pic-card strong { display: block; color: #154734; font-size: 0.82rem; margin-bottom: 0.2rem; }
+.md-typeset .pic-card p { margin: 0; font-size: 0.7rem; line-height: 1.45; }
+.md-typeset .pic-card em { display: block; margin-top: 0.35rem; color: #6b5a3a; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-walk__sheep, .lesson-walk__done, .md-typeset .tl-card, .tl-rail__fill { transition: none; }
+  .lesson-station.is-current .lesson-station__ring, .lesson-walk__hop { animation: none; }
+}
+@media screen and (max-width: 44.9375em) {
+  .tl-track { padding: 0.6rem 8% 1rem; scroll-padding: 0 8%; }
+  .tl-arrow { display: none; }
+  .tl-rail { margin: 0 0 0.8rem; }
+  .tl-chip { font-size: 0.55rem; padding: 0.1rem 0.3rem; }
+}
+.md-typeset .pic-card img { background: none; box-shadow: none; border: 0; padding: 0; border-radius: 0; }

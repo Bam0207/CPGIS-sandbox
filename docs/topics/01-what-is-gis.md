@@ -334,20 +334,10 @@ applications.forEach(function(app) {
 
 Three fundamental ways we describe geography:
 
-<div class="grid cards" markdown>
-
--   📍 **Location (Where)**
-
-    *Absolute*: exact coordinates (34.0522° N, 118.2437° W). *Relative*: position compared with other features ("near downtown", "west of the river").
-
--   🧭 **Direction (Which way)**
-
-    Cardinal directions (N, S, E, W), bearings and azimuths (0–360°), and relative directions ("towards the coast").
-
--   📏 **Space (How much area)**
-
-    Distance between features, the area of regions, and spatial extent and scale.
-
+<div class="pic-cards">
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-location.svg" alt=""><strong>Location</strong><p>Where something is. <b>Absolute</b>: exact coordinates (34.0522° N, 118.2437° W). <b>Relative</b>: "near downtown", "west of the river".</p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-direction.svg" alt=""><strong>Direction</strong><p>Which way. Cardinal directions (N, S, E, W), bearings from 0 to 360°, or "towards the coast".</p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-space.svg" alt=""><strong>Space</strong><p>How far and how much: distances between features, the area of regions, extent and scale.</p></figure>
 </div>
 
 #### The Geographic Perspective { .look-h3 }
@@ -388,20 +378,16 @@ Thinking geographically means:
 
 ## Brief History of GIS
 
-<div class="timeline">
-<div class="tl-item"><strong>1854</strong><span>John Snow's cholera map of London, an early example of disease mapping</span></div>
-<div class="tl-item"><strong>1960s</strong><span>Computer mapping begins at Harvard; Canada develops the first operational GIS (CGIS)</span></div>
-<div class="tl-item"><strong>1980s</strong><span>Desktop GIS emerges (ArcInfo, GRASS)</span></div>
-<div class="tl-item"><strong>1990s</strong><span>GPS becomes publicly available</span></div>
-<div class="tl-item"><strong>2000s</strong><span>Google Maps revolutionizes web mapping</span></div>
-<div class="tl-item"><strong>2010s</strong><span>Cloud GIS and mobile mapping explode</span></div>
-<div class="tl-item"><strong>2020s</strong><span>AI/ML integration, real-time analysis, massive satellite data</span></div>
+<p>Scroll, swipe or tap a year to travel through time.</p>
+<div class="tl-scroll">
+<figure class="tl-card" data-year="1854"><img src="../images/topic-images/topic-01/snow-cholera-map-1854.png" alt="John Snow's 1854 cholera map of London" loading="lazy"><figcaption><strong>1854</strong>John Snow maps cholera deaths in London. They cluster around the Broad Street pump, pointing to contaminated water: an early example of disease mapping.<small>Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg">Wikimedia Commons</a>.</small></figcaption></figure>
+<figure class="tl-card" data-year="1960s"><img src="../images/topic-images/topic-01/timeline-1960s.svg" alt="Room-sized computers printing a map" loading="lazy"><figcaption><strong>1960s</strong>Computer mapping begins at Harvard, and Canada builds the first operational GIS (CGIS) to inventory its land.</figcaption></figure>
+<figure class="tl-card" data-year="1980s"><img src="../images/topic-images/topic-01/timeline-1980s.svg" alt="A desktop computer showing a map" loading="lazy"><figcaption><strong>1980s</strong>Desktop GIS arrives (ArcInfo, GRASS). Mapping moves from huge machines onto office computers.</figcaption></figure>
+<figure class="tl-card" data-year="1990s"><img src="../images/topic-images/topic-01/timeline-1990s.svg" alt="A handheld GPS receiver and a satellite" loading="lazy"><figcaption><strong>1990s</strong>GPS becomes publicly available, so anyone can record exact locations in the field.</figcaption></figure>
+<figure class="tl-card" data-year="2000s"><img src="../images/topic-images/topic-01/timeline-2000s.svg" alt="A web browser showing a map with a pin" loading="lazy"><figcaption><strong>2000s</strong>Google Maps changes web mapping. Maps become something everyone uses every day.</figcaption></figure>
+<figure class="tl-card" data-year="2010s"><img src="../images/topic-images/topic-01/timeline-2010s.svg" alt="A phone map syncing to the cloud" loading="lazy"><figcaption><strong>2010s</strong>Cloud GIS and mobile mapping take off. Data is collected and shared from phones in real time.</figcaption></figure>
+<figure class="tl-card" data-year="2020s"><img src="../images/topic-images/topic-01/timeline-2020s.svg" alt="Satellites scanning the land below" loading="lazy"><figcaption><strong>2020s</strong>AI and machine learning meet huge streams of satellite data for near real-time analysis.</figcaption></figure>
 </div>
-
-<figure markdown>
-  ![Black and white 1854 street map of Soho, London, with black bars marking cholera deaths](../images/topic-images/topic-01/snow-cholera-map-1854.png){ width="520" }
-  <figcaption>John Snow's 1854 map. Each black bar marks a cholera death. They cluster around the Broad Street water pump, which pointed to contaminated water as the cause. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg">Wikimedia Commons</a>.</figcaption>
-</figure>
 
 <div class="quiz" data-answer="1" markdown>
 <p class="quiz-q">What did John Snow's 1854 map help show?</p>
@@ -421,28 +407,12 @@ Thinking geographically means:
 
 GIS helps answer five fundamental types of questions:
 
-<div class="grid cards" markdown>
-
--   **1. Location**
-
-    "What is at this location?" *What land cover type exists at these coordinates?*
-
--   **2. Condition**
-
-    "Where does X exist?" *Where are all the wetlands in this county?*
-
--   **3. Trend**
-
-    "What has changed over time?" *How has urban sprawl changed over 20 years?*
-
--   **4. Pattern**
-
-    "What spatial patterns exist?" *Are crimes clustered near certain features?*
-
--   **5. Modeling**
-
-    "What if?" *What would flood if sea level rose 2 meters?*
-
+<div class="pic-cards">
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-q-location.svg" alt=""><strong>1. Location</strong><p>What is at this location?<em>What land cover is at these coordinates?</em></p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-q-condition.svg" alt=""><strong>2. Condition</strong><p>Where does X exist?<em>Where are all the wetlands in this county?</em></p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-q-trend.svg" alt=""><strong>3. Trend</strong><p>What has changed over time?<em>How has urban sprawl changed over 20 years?</em></p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-q-pattern.svg" alt=""><strong>4. Pattern</strong><p>What spatial patterns exist?<em>Are crimes clustered near certain features?</em></p></figure>
+<figure class="pic-card"><img src="../images/topic-images/topic-01/icon-q-modeling.svg" alt=""><strong>5. Modeling</strong><p>What if?<em>What would flood if sea level rose 2 meters?</em></p></figure>
 </div>
 
 <figure markdown>
