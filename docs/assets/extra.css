@@ -872,3 +872,13 @@ body:has(.cp-meadow) .md-content__inner > h1:first-child { display: none; }
   .md-typeset .cp-landing-sub { font-size: 1.15rem; }
 }
 .md-typeset .cp-landing-sub { padding: 0.8rem 3rem; background: radial-gradient(ellipse at center, rgba(215, 239, 176, .95) 45%, rgba(215, 239, 176, 0) 72%); }
+
+/* Last step: Back on the left, Finish on the right */
+.lesson-finish--row { justify-content: space-between; align-items: flex-start; gap: 1rem; padding-top: 1.6rem; }
+.lesson-finish--row .lesson-btn--back { min-height: 3.2rem; padding: 0 1.6rem; }
+.lesson-finish__right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
+.md-typeset .lesson-finish__note { margin: 0; min-height: 1.2em; font-weight: 700; color: #154734; font-size: 0.85rem; }
+.md-typeset .cp-landing-title span { min-width: 30rem; padding: 1.5rem 8.5rem 2rem; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .cp-landing-title span { min-width: 0; padding: 1rem 4.2rem 1.4rem; }
+}

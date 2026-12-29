@@ -317,10 +317,15 @@
       side.appendChild(nav);
       if (i === n - 1) {
         var topic = lesson.getAttribute('data-topic') || '';
-        var fin = el('div', 'lesson-finish');
+        var fin = el('div', 'lesson-finish lesson-finish--row');
         var fb = el('button', 'lesson-finish__btn', 'Finish Topic ' + topic);
         fb.type = 'button';
-        fin.appendChild(fb);
+        var note = el('p', 'lesson-finish__note');
+        note.setAttribute('aria-live', 'polite');
+        var right = el('div', 'lesson-finish__right');
+        right.appendChild(fb); right.appendChild(note);
+        fin.appendChild(back); fin.appendChild(right);
+        if (!side.querySelector('.quiz')) side.remove();
         s.appendChild(fin);
         fb.addEventListener('click', function () {
           done[i] = true; save(); paint();
@@ -328,10 +333,11 @@
           if (topic && all.indexOf(topic) === -1) all.push(topic);
           store('cp-topics-done', all);
           fb.disabled = true; fb.textContent = 'Topic ' + topic + ' complete!';
+          note.textContent = 'Nice work! Taking you back to the Topics page…';
           var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           if (!calm) confetti(fb);
           var to = lesson.getAttribute('data-finish') || 'index.html';
-          setTimeout(function () { location.href = to + (to.indexOf('?') < 0 ? '?done=' : '&done=') + encodeURIComponent(topic); }, calm ? 600 : 2200);
+          setTimeout(function () { location.href = to + (to.indexOf('?') < 0 ? '?done=' : '&done=') + encodeURIComponent(topic); }, calm ? 1800 : 2800);
         });
       }
     });
