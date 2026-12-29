@@ -507,6 +507,71 @@ GIS skills are in high demand across many sectors:
     
     [:octicons-arrow-right-24: Go to Lab 1](../labs/lab01.md)
 
+<div class="review-quiz" data-title="Review Topic 1: What is GIS?" markdown>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Which of these is <em>not</em> one of the five components of a GIS?</p>
+
+- Data
+- People
+- The internet
+- Methods
+
+<p class="quiz-why">The five components are data, people, methods, hardware and software. The internet is useful but not one of them.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">34.0522° N, 118.2437° W is an example of…</p>
+
+- Relative location
+- Absolute location
+- Direction
+
+<p class="quiz-why">Exact coordinates give an absolute location. "Near downtown" would be relative.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">"How much has the Aral Sea shrunk since 2000?" is which kind of geographic question?</p>
+
+- Location
+- Trend
+- Modeling
+
+<p class="quiz-why">It asks what changed over time, so it is a trend question.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">What was the first operational GIS?</p>
+
+- Google Maps
+- The Canada Geographic Information System (CGIS)
+- ArcInfo
+
+<p class="quiz-why">Canada built CGIS in the 1960s to inventory its land. ArcInfo came in the 1980s and Google Maps in the 2000s.</p>
+</div>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">"What would flood if sea level rose 2 meters?" is which kind of question?</p>
+
+- Pattern
+- Condition
+- Modeling
+
+<p class="quiz-why">A "what if" scenario is a modeling question.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which best describes thinking geographically?</p>
+
+- Memorizing place names
+- Looking for patterns and relationships across space
+- Drawing maps by hand
+
+<p class="quiz-why">The geographic perspective is about patterns, relationships and processes across space.</p>
+</div>
+
+</div>
+
 </section>
 
 </div>

@@ -1,13 +1,13 @@
 ---
+title: Topics
 hide:
   - toc
   - navigation
 ---
 
-# Topics
-
-Work through the fifteen topics in order. Each one ends with a short lab. You've finished <strong data-topics-count>0</strong> of 15.
-
+<div class="cp-meadow" markdown>
+<h1 class="cp-landing-title"><span>Topics</span></h1>
+<p class="cp-landing-sub">Work through the fifteen topics in order. Each ends with a short lab and an optional review quiz. You've finished <strong data-topics-count>0</strong> of 15.</p>
 <div class="topic-cards">
 <a class="topic-card" data-topic-card="1" href="01-what-is-gis.html"><span class="topic-card__num">1</span><span class="topic-card__title">What is GIS?</span><span class="topic-card__status">Not started</span></a>
 <a class="topic-card" data-topic-card="2" href="02-spatial-data-models.html"><span class="topic-card__num">2</span><span class="topic-card__title">Spatial Data Models</span><span class="topic-card__status">Not started</span></a>
@@ -24,4 +24,5 @@ Work through the fifteen topics in order. Each one ends with a short lab. You've
 <a class="topic-card" data-topic-card="13" href="13-advanced-topics.html"><span class="topic-card__num">13</span><span class="topic-card__title">Advanced Topics</span><span class="topic-card__status">Not started</span></a>
 <a class="topic-card" data-topic-card="14" href="14-modern-mapmaking.html"><span class="topic-card__num">14</span><span class="topic-card__title">Modern Mapmaking</span><span class="topic-card__status">Not started</span></a>
 <a class="topic-card" data-topic-card="15" href="15-synthesis.html"><span class="topic-card__num">15</span><span class="topic-card__title">Synthesis</span><span class="topic-card__status">Not started</span></a>
+</div>
 </div>

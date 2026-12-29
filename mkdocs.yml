@@ -110,6 +110,7 @@ nav:
     - 14. Modern Mapmaking: topics/14-modern-mapmaking.md
     - 15. Synthesis: topics/15-synthesis.md
   - Labs:
+    - All labs: labs/index.md
     - Lab Overview: labs/overview.md
     - Lab 1 - First Map: labs/lab01.md
     - Lab 2 - Vector Data: labs/lab02.md
