@@ -1,23 +1,27 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 12: Workflow Design and Best Practices
 
-## Overview
 
 Effective GIS work requires organized workflows, consistent methods, and good documentation. This topic covers professional practices that make your work reproducible, efficient, and collaborative.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Design efficient GIS workflows
+    - Organize files and folders properly
+    - Document your methods
+    - Create reproducible analyses
+    - Troubleshoot common problems
+    - Collaborate effectively on GIS projects
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="12" data-finish="index.html" markdown>
 
-- Design efficient GIS workflows
-- Organize files and folders properly
-- Document your methods
-- Create reproducible analyses
-- Troubleshoot common problems
-- Collaborate effectively on GIS projects
-
----
+<section class="lesson-step" data-step="Workflows & files" markdown>
 
 ## GIS Workflow Design
 
@@ -55,8 +59,6 @@ A **workflow** is a sequence of connected steps that transforms input data into 
    ↓
 10. Share/Present Findings
 ```
-
----
 
 ## File Organization
 
@@ -124,7 +126,19 @@ temp_layer_123.tif
 7. **✅ Use consistent case** - lowercase recommended
 8. **✅ Number for order** - `01_download`, `02_reproject`, `03_clip`
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Which is the best file name?</p>
+
+- Untitled.shp
+- final FINAL new (2).shp
+- 2024_slo_parcels_v2.gpkg
+
+<p class="quiz-why">Dated, descriptive, versioned and without spaces.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Versions" markdown>
 
 ## Version Control
 
@@ -175,7 +189,19 @@ analysis_20241016.qgz
 - Updated maps
 ```
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">A changelog records…</p>
+
+- Layer colors
+- Passwords
+- What changed, when, and why
+
+<p class="quiz-why">It lets you and others retrace your steps.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Documenting" markdown>
 
 ## Documentation
 
@@ -273,7 +299,19 @@ Zonal statistics:
 - Missing data for...
 ```
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Methods documentation should let someone…</p>
+
+- Skip the data
+- Repeat your analysis and get the same result
+- Change your colors
+
+<p class="quiz-why">Good notes record data sources, tools and settings.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Troubleshooting" markdown>
 
 ## Troubleshooting
 
@@ -339,8 +377,6 @@ Zonal statistics:
 - Visualize intermediate results
 - Compare to expected outcome
 
----
-
 ## Collaboration Best Practices
 
 ### Working with Others
@@ -372,7 +408,19 @@ Bad:  C:\Users\YourName\Documents\GIS\Data\elevation.tif
 - Map layouts
 - Metadata files
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A good first step when a tool fails is to…</p>
+
+- Start the course over
+- Read the error message and test on a small subset
+- Delete all the data
+
+<p class="quiz-why">Narrow the problem down before changing everything.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Quality & reuse" markdown>
 
 ## Quality Control
 
@@ -412,8 +460,6 @@ Bad:  C:\Users\YourName\Documents\GIS\Data\elevation.tif
 - [ ] Proper labeling
 - [ ] Citations included
 - [ ] Final files organized
-
----
 
 ## Reproducibility
 
@@ -462,8 +508,6 @@ Bad:  C:\Users\YourName\Documents\GIS\Data\elevation.tif
 - Batch processing
 - Error checking
 
----
-
 ## Efficiency Tips
 
 ### Work Smarter
@@ -503,7 +547,19 @@ Bad:  C:\Users\YourName\Documents\GIS\Data\elevation.tif
 - Adjust QGIS settings
 - Use 64-bit software
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Graphical Modeler / ModelBuilder helps by…</p>
+
+- Drawing maps by hand
+- Chaining tools into a reusable, documented workflow
+- Hosting websites
+
+<p class="quiz-why">Models can be rerun on new data in one click.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -521,15 +577,11 @@ Bad:  C:\Users\YourName\Documents\GIS\Data\elevation.tif
 
 </div>
 
----
-
 ## Further Reading
 
 - [QGIS Project Best Practices](https://docs.qgis.org/latest/en/docs/user_manual/introduction/project_files.html)
 - [GIS Data Management](https://www.esri.com/about/newsroom/arcuser/data-management-best-practices/)
 - [Reproducible GIS Research](https://book.archivists.org/)
-
----
 
 ## Lab Exercise
 
@@ -547,10 +599,67 @@ Bad:  C:\Users\YourName\Documents\GIS\Data\elevation.tif
     
     [:octicons-arrow-right-24: Go to Lab 12](../labs/lab12.md)
 
----
+<div class="review-quiz" data-title="Review Topic 12: Workflow Design and Best Practices" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Why avoid spaces in GIS file names?</p>
 
-You've learned professional workflows! Now explore advanced GIS topics:
+- Some tools and scripts break on them
+- They make files bigger
+- Spaces take up color
 
-[:octicons-arrow-right-24: Topic 13: Advanced Topics](13-advanced-topics.md)
+<p class="quiz-why">Underscores are safer.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Raw data should be…</p>
+
+- Kept untouched in its own folder, with work done on copies
+- Mixed in with outputs
+- Edited directly
+
+<p class="quiz-why">You can always start over from the originals.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Reproducible work means…</p>
+
+- It only works on your computer
+- Someone else can repeat it from your data and notes
+
+<p class="quiz-why">Reproducibility is the heart of good science.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A good validation check after analysis is…</p>
+
+- Changing the font
+- Comparing results against known values or reference data
+
+<p class="quiz-why">Sanity checks catch big mistakes.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">For very large datasets, a good first step is to…</p>
+
+- Clip to your study area
+- Turn on every layer
+- Add more fields
+
+<p class="quiz-why">Less data means faster processing.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A consistent folder structure (data / scripts / outputs / docs)…</p>
+
+- Slows your computer down
+- Makes projects easier to find, share and repeat
+
+<p class="quiz-why">Future you will thank you.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

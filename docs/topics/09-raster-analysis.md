@@ -1,24 +1,85 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 9: Raster Analysis and Map Algebra
 
-## Overview
 
 Raster analysis uses mathematical operations on grid cells to extract information, classify data, and model spatial phenomena. Map algebra provides a powerful framework for combining rasters to answer complex spatial questions.
 
----
+Combine multiple factors to identify suitable locations.
 
-## Learning Objectives
+**Example**: Find suitable locations for solar farm
 
-By the end of this topic, you should be able to:
-
-- Understand and apply map algebra operations
-- Use the raster calculator for complex analyses
-- Perform raster reclassification
-- Extract raster values at point, line, and polygon locations
-- Calculate zonal statistics
-- Convert between raster and vector formats
-- Build multi-step raster analysis workflows
+**Factors**:
+1. High solar exposure (south-facing slopes)
+2. Gentle terrain (slope < 15°)
+3. Not too high elevation
+4. Near existing roads
+5. Not in protected areas
 
 ---
+
+### Weighted Overlay Approach
+
+**Steps**:
+
+1. **Reclassify each factor** to 1-10 scale (10 = most suitable)
+
+2. **Assign weights** based on importance:
+   - Solar exposure: 40%
+   - Slope: 25%
+   - Distance to roads: 20%
+   - Elevation: 15%
+
+3. **Calculate weighted sum**:
+   ```
+   Suitability = (Solar * 0.40) + (Slope * 0.25) + 
+                 (Roads * 0.20) + (Elevation * 0.15)
+   ```
+
+4. **Apply constraints** (Boolean AND):
+   ```
+   Final = Suitability * (NOT Protected_Areas)
+   ```
+
+**Result**: Continuous suitability score (0-10)
+
+---
+
+### Boolean Overlay Approach
+
+**Alternative**: Use strict criteria (YES/NO)
+
+**Example**:
+```
+Suitable = (Aspect >= 135) AND (Aspect <= 225) AND
+           (Slope < 15) AND
+           (Elevation < 1000) AND
+           (Distance_Roads < 5000) AND
+           (Protected == 0)
+```
+
+**Result**: Binary (1 = suitable, 0 = not suitable)
+
+**Simpler but less flexible than weighted approach!**
+
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
+
+    - Understand and apply map algebra operations
+    - Use the raster calculator for complex analyses
+    - Perform raster reclassification
+    - Extract raster values at point, line, and polygon locations
+    - Calculate zonal statistics
+    - Convert between raster and vector formats
+    - Build multi-step raster analysis workflows
+
+<div class="lesson" data-topic="9" data-finish="index.html" markdown>
+
+<section class="lesson-step" data-step="Map algebra" markdown>
 
 ## Map Algebra Fundamentals
 
@@ -44,8 +105,6 @@ For each cell location (row, column):
 ```
 Output[i,j] = Raster_A[i,j] + Raster_B[i,j]
 ```
-
----
 
 ## Types of Map Algebra Operations
 
@@ -129,7 +188,19 @@ Suitable = (Elevation < 1000) AND (Slope < 15)
 - Watershed delineation
 - Viewshed analysis
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">A focal operation calculates each cell's value from…</p>
+
+- The whole raster
+- Only itself
+- Its neighboring cells
+
+<p class="quiz-why">Local uses one cell, focal a neighborhood, zonal a zone, global everything.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Raster calculator" markdown>
 
 ## Raster Calculator
 
@@ -220,7 +291,19 @@ This creates binary output: 1 below 100m, 0 above
 
 Adding 1 prevents division by zero!
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">To convert elevation in feet to meters you would use…</p>
+
+- "elev" / 100
+- "elev" * 0.3048
+- "elev" + 0.3048
+
+<p class="quiz-why">One foot is 0.3048 meters.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Reclassify" markdown>
 
 ## Raster Reclassification
 
@@ -307,7 +390,19 @@ Using raster calculator:
 
 **Why?** Steeper slopes → faster fire spread
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Reclassifying slope into 1 = gentle, 2 = moderate, 3 = steep…</p>
+
+- Adds new bands
+- Changes the projection
+- Groups ranges of values into new classes
+
+<p class="quiz-why">Reclassification simplifies values for analysis.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Zonal statistics" markdown>
 
 ## Extracting Raster Values
 
@@ -367,8 +462,6 @@ Using raster calculator:
 **Task**: Calculate statistics of raster within polygons
 
 **This is so important, it gets its own section below!**
-
----
 
 ## Zonal Statistics
 
@@ -482,7 +575,19 @@ Using raster calculator:
 
 **Use**: Construction suitability assessment
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Finding the average elevation in each watershed uses…</p>
+
+- Zonal statistics
+- Hillshade
+- Clip
+
+<p class="quiz-why">Zones come from one layer and values from a raster.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Raster ↔ vector" markdown>
 
 ## Converting Between Raster and Vector
 
@@ -585,8 +690,6 @@ Using raster calculator:
 
 **Use**: Identify and measure vegetated patches
 
----
-
 ## Advanced Raster Operations
 
 ### Proximity (Distance) Rasters
@@ -634,70 +737,22 @@ Using raster calculator:
 
 **Tool**: Focal Statistics (QGIS: r.neighbors)
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Turning a land cover raster into polygons is called…</p>
+
+- Polygonizing (raster to vector)
+- Rasterizing
+- Geocoding
+
+<p class="quiz-why">Rasterizing goes the other way: vector to raster.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Suitability" markdown>
 
 ## Multi-Criteria Suitability Analysis
 
-### Overview
-
-Combine multiple factors to identify suitable locations.
-
-**Example**: Find suitable locations for solar farm
-
-**Factors**:
-1. High solar exposure (south-facing slopes)
-2. Gentle terrain (slope < 15°)
-3. Not too high elevation
-4. Near existing roads
-5. Not in protected areas
-
----
-
-### Weighted Overlay Approach
-
-**Steps**:
-
-1. **Reclassify each factor** to 1-10 scale (10 = most suitable)
-
-2. **Assign weights** based on importance:
-   - Solar exposure: 40%
-   - Slope: 25%
-   - Distance to roads: 20%
-   - Elevation: 15%
-
-3. **Calculate weighted sum**:
-   ```
-   Suitability = (Solar * 0.40) + (Slope * 0.25) + 
-                 (Roads * 0.20) + (Elevation * 0.15)
-   ```
-
-4. **Apply constraints** (Boolean AND):
-   ```
-   Final = Suitability * (NOT Protected_Areas)
-   ```
-
-**Result**: Continuous suitability score (0-10)
-
----
-
-### Boolean Overlay Approach
-
-**Alternative**: Use strict criteria (YES/NO)
-
-**Example**:
-```
-Suitable = (Aspect >= 135) AND (Aspect <= 225) AND
-           (Slope < 15) AND
-           (Elevation < 1000) AND
-           (Distance_Roads < 5000) AND
-           (Protected == 0)
-```
-
-**Result**: Binary (1 = suitable, 0 = not suitable)
-
-**Simpler but less flexible than weighted approach!**
-
----
 
 ## Best Practices
 
@@ -729,7 +784,19 @@ Suitable = (Aspect >= 135) AND (Aspect <= 225) AND
 4. **✅ Validate with ground truth** - Compare to known data
 5. **✅ Calculate statistics** - Summarize results
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">In a weighted overlay, the weights usually add up to…</p>
+
+- The number of layers
+- 100%
+- Zero
+
+<p class="quiz-why">Weights show how much each criterion matters.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -747,15 +814,11 @@ Suitable = (Aspect >= 135) AND (Aspect <= 225) AND
 
 </div>
 
----
-
 ## Further Reading
 
 - [QGIS Raster Analysis](https://docs.qgis.org/3.28/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html)
 - [Map Algebra Concepts](https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/map-algebra.htm)
 - [Zonal Statistics Explained](https://docs.qgis.org/3.28/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#zonal-statistics)
-
----
 
 ## Lab Exercise
 
@@ -774,10 +837,70 @@ Suitable = (Aspect >= 135) AND (Aspect <= 225) AND
     
     [:octicons-arrow-right-24: Go to Lab 9](../labs/lab09.md)
 
----
+<div class="review-quiz" data-title="Review Topic 9: Raster Analysis and Map Algebra" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A local operation works…</p>
 
-You've mastered raster analysis! Now let's explore remote sensing and spectral indices:
+- On the whole raster at once
+- Cell by cell, on cells at the same location
+- On each cell’s neighbors
 
-[:octicons-arrow-right-24: Topic 10: Remote Sensing Fundamentals](10-remote-sensing.md)
+<p class="quiz-why">Adding two rasters together is a local operation.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Before combining rasters they should share…</p>
+
+- The same file name
+- The same CRS, cell size and alignment
+- The same colors
+
+<p class="quiz-why">Otherwise cells will not line up.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Boolean overlay results are…</p>
+
+- 1 where all criteria are met and 0 elsewhere
+- Text labels
+- Weighted averages
+
+<p class="quiz-why">Weighted overlay gives a ranked score instead.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">A distance (proximity) raster stores…</p>
+
+- Each cell's distance to the nearest feature
+- Elevation
+- NDVI
+
+<p class="quiz-why">Useful for criteria like "within 1 km of a road".</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Zonal statistics need…</p>
+
+- A zone layer and a value raster
+- A GPX file
+- Two DEMs
+
+<p class="quiz-why">For example, watersheds and elevation.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A focal mean with a 3×3 window tends to…</p>
+
+- Delete NoData
+- Smooth the raster
+- Sharpen edges
+
+<p class="quiz-why">Averaging neighbors blurs sharp changes.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

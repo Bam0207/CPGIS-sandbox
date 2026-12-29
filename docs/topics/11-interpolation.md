@@ -1,23 +1,27 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 11: Spatial Interpolation
 
-## Overview
 
 Spatial interpolation creates continuous surfaces from point data, allowing you to estimate values at unsampled locations. This is essential for creating surfaces like temperature maps, precipitation zones, or elevation models from scattered measurements.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Understand the concept of spatial interpolation
+    - Distinguish between deterministic and geostatistical methods
+    - Apply IDW, Spline, and Kriging interpolation
+    - Choose appropriate interpolation methods for different data types
+    - Evaluate interpolation accuracy
+    - Create continuous surfaces from point data
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="11" data-finish="index.html" markdown>
 
-- Understand the concept of spatial interpolation
-- Distinguish between deterministic and geostatistical methods
-- Apply IDW, Spline, and Kriging interpolation
-- Choose appropriate interpolation methods for different data types
-- Evaluate interpolation accuracy
-- Create continuous surfaces from point data
-
----
+<section class="lesson-step" data-step="What & when" markdown>
 
 ## What is Spatial Interpolation?
 
@@ -38,8 +42,6 @@ By the end of this topic, you should be able to:
 
 ![Interpolation Concept](../images/interpolation-concept.png)
 *From point measurements to continuous surface*
-
----
 
 ## When to Use Interpolation
 
@@ -64,8 +66,6 @@ By the end of this topic, you should be able to:
 - Property values from sales data
 - Disease rates from reported cases
 
----
-
 ## Types of Interpolation
 
 ### Deterministic Methods
@@ -88,7 +88,19 @@ By the end of this topic, you should be able to:
 
 **Examples**: Kriging (Ordinary, Universal, Simple)
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Spatial interpolation estimates…</p>
+
+- Values at unsampled places from nearby sample points
+- Errors in a map projection
+- Population from road lengths
+
+<p class="quiz-why">Nearby things tend to be more alike than distant things.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="IDW" markdown>
 
 ## Inverse Distance Weighting (IDW)
 
@@ -152,7 +164,19 @@ p = power parameter (usually 2)
 - Evenly distributed data
 - Simple presentations
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">In IDW, a higher power value…</p>
+
+- Gives nearby points more influence
+- Gives distant points more influence
+- Has no effect
+
+<p class="quiz-why">Higher powers make the surface more local and peaky.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Spline" markdown>
 
 ## Spline Interpolation
 
@@ -195,7 +219,19 @@ p = power parameter (usually 2)
 - Elevation, temperature
 - Clean data without errors
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Spline interpolation produces…</p>
+
+- Random values
+- Blocky polygons
+- A smooth surface that passes through the sample points
+
+<p class="quiz-why">Think of bending a flexible sheet through every point.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Kriging" markdown>
 
 ## Kriging
 
@@ -307,7 +343,19 @@ Assess prediction errors
 - Sparse, valuable data
 - Natural resources (mining, groundwater)
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Kriging uses a semivariogram to…</p>
+
+- Model how similarity between points changes with distance
+- Reproject the points
+- Choose map colors
+
+<p class="quiz-why">That model sets the weights for prediction.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Choosing a method" markdown>
 
 ## Comparison of Methods
 
@@ -316,8 +364,6 @@ Assess prediction errors
 | **IDW** | Fast | Moderate | None | Sensitive | Quick analysis, dense data |
 | **Spline** | Moderate | Very smooth | None | Sensitive | Smooth phenomena, clean data |
 | **Kriging** | Slow | Depends on model | Yes | Less sensitive | Scientific analysis, sparse data |
-
----
 
 ## Choosing an Interpolation Method
 
@@ -361,8 +407,6 @@ What type of data?
 **Accuracy needs**:
 - **General pattern**: IDW
 - **Precise estimates**: Kriging
-
----
 
 ## Performing Interpolation in GIS
 
@@ -408,7 +452,19 @@ What type of data?
 - Prediction grid
 - Variance grid (prediction error)
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Which method also gives a measure of prediction uncertainty?</p>
+
+- IDW
+- Spline
+- Kriging
+
+<p class="quiz-why">Kriging produces a variance (error) surface too.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Checking results" markdown>
 
 ## Validating Interpolation
 
@@ -461,8 +517,6 @@ MAE = Σ|predicted - actual| / n
 - Different parameters
 - Known ground truth
 
----
-
 ## Best Practices
 
 ### Data Preparation
@@ -492,8 +546,6 @@ MAE = Σ|predicted - actual| / n
 3. **✅ Consider barriers** - Rivers, mountains affect patterns
 4. **✅ Validate with known data** - Ground truth when possible
 5. **✅ Document methods** - Record parameters used
-
----
 
 ## Common Applications
 
@@ -539,7 +591,19 @@ MAE = Σ|predicted - actual| / n
 - Kriging for regulatory work
 - Consider barriers (mountains)
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Cross-validation works by…</p>
+
+- Leaving out each point in turn and predicting it from the rest
+- Changing the CRS
+- Adding made-up points
+
+<p class="quiz-why">Comparing predictions with the real values shows the error.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -557,15 +621,11 @@ MAE = Σ|predicted - actual| / n
 
 </div>
 
----
-
 ## Further Reading
 
 - [QGIS Interpolation Tutorial](https://docs.qgis.org/3.28/en/docs/user_manual/processing_algs/qgis/interpolation.html)
 - [Kriging Explained](https://pro.arcgis.com/en/pro-app/latest/tool-reference/3d-analyst/how-kriging-works.htm)
 - [Semivariogram Modeling](https://desktop.arcgis.com/en/arcmap/latest/extensions/geostatistical-analyst/understanding-a-semivariogram.htm)
-
----
 
 ## Lab Exercise
 
@@ -584,10 +644,67 @@ MAE = Σ|predicted - actual| / n
     
     [:octicons-arrow-right-24: Go to Lab 11](../labs/lab11.md)
 
----
+<div class="review-quiz" data-title="Review Topic 11: Spatial Interpolation" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">IDW is a ___ method.</p>
 
-You've mastered interpolation! Next, learn about workflow design and automation:
+- Geostatistical
+- Deterministic
 
-[:octicons-arrow-right-24: Topic 12: Workflow Design & Automation](12-workflow-design.md)
+<p class="quiz-why">It uses a fixed formula rather than a statistical model.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which is a good use of interpolation?</p>
+
+- Drawing roads
+- Mapping rainfall from weather stations
+- Counting parcels
+
+<p class="quiz-why">Rainfall is measured at points but varies everywhere.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">In kriging, the semivariogram's range is…</p>
+
+- The number of points
+- The distance beyond which points are no longer related
+- The highest elevation
+
+<p class="quiz-why">Beyond the range, distance stops mattering.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">IDW predictions can never be…</p>
+
+- Higher than the highest or lower than the lowest sample
+- Positive
+- Mapped
+
+<p class="quiz-why">IDW is a weighted average of the samples.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Interpolation works poorly when samples are…</p>
+
+- Many and evenly spread
+- Sparse or clustered
+
+<p class="quiz-why">Gaps are filled by guesswork.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">A drawback of spline is that it can…</p>
+
+- Overshoot, creating values beyond the data range
+- Never produce a smooth surface
+
+<p class="quiz-why">Smooth curves can swing past the data.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

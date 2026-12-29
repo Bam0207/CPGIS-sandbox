@@ -1,22 +1,26 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 6: Vector Geoprocessing Operations
 
-## Overview
 
 Vector geoprocessing operations are the fundamental tools for spatial analysis. These tools allow you to answer complex spatial questions by manipulating and analyzing the geometric relationships between features.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Understand common vector geoprocessing operations
+    - Apply buffers, clips, intersects, and unions appropriately
+    - Combine multiple geoprocessing tools to solve spatial problems
+    - Choose the right tool for specific spatial analysis questions
+    - Troubleshoot common geoprocessing errors
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="6" data-finish="index.html" markdown>
 
-- Understand common vector geoprocessing operations
-- Apply buffers, clips, intersects, and unions appropriately
-- Combine multiple geoprocessing tools to solve spatial problems
-- Choose the right tool for specific spatial analysis questions
-- Troubleshoot common geoprocessing errors
-
----
+<section class="lesson-step" data-step="Geoprocessing" markdown>
 
 ## What is Geoprocessing?
 
@@ -35,7 +39,19 @@ Think of geoprocessing tools as spatial "verbs" - they perform actions on your g
 - **Union**: Combine features together
 - **Dissolve**: Merge features with common attributes
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Geoprocessing tools take input layers and…</p>
+
+- Delete the inputs
+- Only change their colors
+- Produce new output layers
+
+<p class="quiz-why">Inputs stay untouched; results are saved as new layers.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Core tools" markdown>
 
 ## Essential Geoprocessing Operations
 
@@ -225,7 +241,19 @@ Think of geoprocessing tools as spatial "verbs" - they perform actions on your g
 **QGIS Tool**: Vector → Geoprocessing Tools → Symmetrical Difference
 <br>**ArcGIS Pro Tool**: Analysis → Overlay → Symmetrical Difference
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Which tool creates a zone of set distance around features?</p>
+
+- Buffer
+- Clip
+- Dissolve
+
+<p class="quiz-why">A 100 m buffer marks everything within 100 m.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Comparing tools" markdown>
 
 ## Geoprocessing Tool Comparison
 
@@ -240,7 +268,18 @@ Think of geoprocessing tools as spatial "verbs" - they perform actions on your g
 | **Erase** | Non-overlap | From input | Remove areas |
 | **Sym. Diff** | Non-overlap | Both inputs | Find differences |
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Clip or Intersect: which keeps attributes from both layers?</p>
+
+- Intersect
+- Clip
+
+<p class="quiz-why">Clip only cuts the input to a boundary; Intersect combines attributes.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Chaining" markdown>
 
 ## Chaining Operations: Multi-Step Analysis
 
@@ -264,7 +303,19 @@ Real-world spatial questions often require **multiple** geoprocessing steps!
 
 Each step narrows down the solution!
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">In a multi-step analysis, the output of one tool…</p>
+
+- Must be printed first
+- Becomes the input to the next
+- Is thrown away
+
+<p class="quiz-why">Chaining builds a full analysis from simple steps.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Troubleshooting" markdown>
 
 ## Troubleshooting Common Issues
 
@@ -315,8 +366,6 @@ Each step narrows down the solution!
 - Use a projected CRS (like UTM) for accurate measurements
 - Verify output CRS after running tools
 
----
-
 ## Best Practices
 
 1. **✅ Reproject first** - Get all data into same CRS before analysis
@@ -326,7 +375,19 @@ Each step narrows down the solution!
 5. **✅ Document workflow** - Record tools used and parameters
 6. **✅ Use descriptive names** - `schools_500m_buffer` not `output1`
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">A tool returns empty output though the layers look like they overlap. Check…</p>
+
+- The legend
+- The font size
+- That both layers use the same CRS
+
+<p class="quiz-why">CRS mismatches are a common cause of empty results.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -343,15 +404,11 @@ Each step narrows down the solution!
 
 </div>
 
----
-
 ## Further Reading
 
 - [QGIS Geoprocessing Tools](https://docs.qgis.org/3.28/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html)
 - [ArcGIS Pro Geoprocessing](https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/an-overview-of-the-analysis-toolbox.htm)
 - [Vector Overlay Operations Explained](https://www.qgistutorials.com/en/docs/3/performing_spatial_joins.html)
-
----
 
 ## Lab Exercise
 
@@ -369,10 +426,69 @@ Each step narrows down the solution!
     
     [:octicons-arrow-right-24: Go to Lab 6](../labs/lab06.md)
 
----
+<div class="review-quiz" data-title="Review Topic 6: Vector Geoprocessing Operations" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Dissolve…</p>
 
-You've mastered vector geoprocessing! Now let's explore how to collect field data with GPS:
+- Creates distance zones
+- Merges features that share an attribute value into one
+- Cuts features to a boundary
 
-[:octicons-arrow-right-24: Topic 7: Field Data & GPS](07-field-data-gps.md)
+<p class="quiz-why">For example, dissolving counties by state.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Union keeps…</p>
+
+- All areas from both layers
+- Only the first layer
+- Only the overlapping areas
+
+<p class="quiz-why">Intersect keeps only the overlap; Union keeps everything.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Erase (difference) removes…</p>
+
+- The parts of the input that overlap the erase layer
+- The coordinate system
+- All attributes
+
+<p class="quiz-why">It is the opposite of Clip.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Merge (append) combines…</p>
+
+- Raster cells
+- Several layers of the same geometry type into one
+- Two legends
+
+<p class="quiz-why">For example, joining county road layers into one.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Buffering roads by 100 m, then clipping parcels to that buffer, finds…</p>
+
+- The length of each road
+- Parcels within 100 m of roads
+- Parcels farther than 100 m from roads
+
+<p class="quiz-why">A classic two-step chain.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Buffer distances are most reliable in…</p>
+
+- A projected CRS with linear units
+- A geographic CRS in degrees
+
+<p class="quiz-why">A degree is not a constant distance.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

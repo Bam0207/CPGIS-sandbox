@@ -1,20 +1,25 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 2: Spatial Data Models and Formats
 
 Now that you understand what GIS is, it's time to learn how spatial information is represented and stored in a GIS. Understanding spatial data formats is fundamental to everything else you'll do with GIS!
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-#### Learning Objectives { .look-h3 }
+    - Distinguish between vector and raster data models
+    - Understand when to use discrete vs. continuous representations
+    - Identify the three vector geometry types: points, lines, and polygons
+    - Explain what attribute tables are and how they link to spatial features
+    - Recognize common spatial data formats and their uses
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="2" data-finish="index.html" markdown>
 
-- Distinguish between vector and raster data models
-- Understand when to use discrete vs. continuous representations
-- Identify the three vector geometry types: points, lines, and polygons
-- Explain what attribute tables are and how they link to spatial features
-- Recognize common spatial data formats and their uses
-
----
+<section class="lesson-step" data-step="Two models" markdown>
 
 ## Two Fundamental Data Models
 
@@ -66,7 +71,19 @@ Think of it this way:
     | Elevation | Raster (continuous) |
     | Land Usage | Raster (discrete) |
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Which data model stores the world as a grid of cells?</p>
+
+- Raster
+- Vector
+- Attribute table
+
+<p class="quiz-why">Raster data divides space into a grid of equal cells, each holding a value.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Vector" markdown>
 
 ## Vector Data Model
 
@@ -148,7 +165,19 @@ Vector Data is Represented with 3 main geometry types:
     - **Geometry**: Coordinates defining the property boundary of each parcel
     - **Attributes**: Parcel ID, owner, area, zoning, assessed value
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A river drawn as a series of connected vertices is which vector geometry?</p>
+
+- Polygon
+- Line
+- Point
+
+<p class="quiz-why">Lines connect vertices in order, which suits rivers, roads and trails.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Raster" markdown>
 
 ## Raster Data Model
 
@@ -196,7 +225,19 @@ In this case, the raster represents a continuous data type, because each pixel i
 | **Float** | Decimal numbers | Continuous | Elevation, Temperature, Soil pH |
 | **Binary** | 0 or 1 only | Discrete | Burned area (0=unburned, 1=burned) |
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">What does a raster's spatial resolution describe?</p>
+
+- How many colors it can show
+- The ground size each cell covers
+- The number of attribute fields
+
+<p class="quiz-why">A 30 m raster has cells that each cover 30 m × 30 m on the ground.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Vector or raster?" markdown>
 
 ## Vector vs. Raster: When to Use Each?
 
@@ -219,7 +260,18 @@ In this case, the raster represents a continuous data type, because each pixel i
 
     Each time you convert between raster and vector, some data will be lost. You must use your judgement to weigh the trade-offs!
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Which model is the better fit for property parcel boundaries?</p>
+
+- Vector
+- Raster
+
+<p class="quiz-why">Parcels are discrete features with sharp edges, which vector polygons represent precisely.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Attributes" markdown>
 
 ## Attribute Tables
 
@@ -260,7 +312,19 @@ For **categorical rasters**, each unique value can have attributes:
 | 3 | Urban | Developed areas | Gray |
 | 4 | Water | Water bodies | Blue |
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">In an attribute table, each row represents…</p>
+
+- One feature
+- One field
+- One map layer
+
+<p class="quiz-why">Rows are features and columns are fields (attributes).</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Storage" markdown>
 
 ## Data Storage Concepts
 
@@ -307,7 +371,19 @@ Good metadata is essential for:
 - Reproducibility
 - Sharing with others
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A shapefile is really…</p>
+
+- A raster image format
+- A set of files with the same name (.shp, .shx, .dbf…)
+- A single file
+
+<p class="quiz-why">A shapefile needs several companion files kept together to work.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Discrete or continuous" markdown>
 
 ## Discrete vs. Continuous Phenomena
 
@@ -361,9 +437,20 @@ Some phenomena can be represented either way:
     - Required precision
     - Computational resources
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Temperature across a region is best described as…</p>
 
-#### Key Takeaways { .look-h2 }
+- Discrete
+- Continuous
+
+<p class="quiz-why">Temperature changes gradually everywhere, so it is a continuous phenomenon.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
+
+## Key Takeaways
 
 <div class="admonition success" markdown>
 <p class="admonition-title"> Remember These Points</p>
@@ -377,15 +464,11 @@ Some phenomena can be represented either way:
 
 </div>
 
----
-
-#### Further Reading { .look-h3 }
+## Further Reading
 
 - [QGIS Documentation: Vector Data](https://docs.qgis.org/3.28/en/docs/gentle_gis_introduction/vector_data.html)
 - [QGIS Documentation: Raster Data](https://docs.qgis.org/3.28/en/docs/gentle_gis_introduction/raster_data.html)
 - ESRI: [Vector vs Raster Data](https://www.esri.com/arcgis-blog/products/product/imagery/raster-data-vs-vector-data-in-gis/)
-
----
 
 ## Lab Exercise
 
@@ -406,10 +489,69 @@ Some phenomena can be represented either way:
 
     [:octicons-arrow-right-24: Go to Lab 2](../labs/lab02.md)
 
----
+<div class="review-quiz" data-title="Review Topic 2: Spatial Data Models and Formats" markdown>
 
-#### Next Topic { .look-h3 }
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which geometry type would you use for city locations on a world map?</p>
 
-Now that you understand spatial data models, let's explore how we reference locations on Earth:
+- Polygon
+- Point
+- Line
 
-[:octicons-arrow-right-24: Topic 3: Coordinate Systems & Projections](03-coordinate-systems.md)
+<p class="quiz-why">At world scale a city is a single location, so a point works best.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A satellite image is an example of which data model?</p>
+
+- Vector
+- Raster
+
+<p class="quiz-why">Imagery is stored as a grid of pixels (cells).</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Land cover classes like forest, water and urban stored in a grid make a…</p>
+
+- Discrete (categorical) raster
+- Set of vector lines
+- Continuous raster
+
+<p class="quiz-why">Each cell holds a category rather than a smoothly varying number.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">What links a vector feature to its descriptive information?</p>
+
+- Its symbology
+- Its record in the attribute table
+- Its map projection
+
+<p class="quiz-why">Every feature has a row of attributes in the table.</p>
+</div>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Making raster cells smaller (finer resolution) generally…</p>
+
+- Shows less detail and smaller files
+- Has no effect on file size
+- Shows more detail but makes larger files
+
+<p class="quiz-why">More, smaller cells capture more detail and take more storage.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which is best represented as a polygon?</p>
+
+- A hiking trail
+- A lake
+- A fire hydrant
+
+<p class="quiz-why">A lake has an area with a boundary; hydrants are points and trails are lines.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

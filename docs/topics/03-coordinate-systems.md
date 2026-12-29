@@ -1,26 +1,30 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 3: Coordinate Systems, Map Projections, and Datums
 
-## Overview
 
 One of the most important (and often challenging) aspects of GIS is understanding how we represent the 3D Earth on a 2D map. Coordinate reference systems are the foundation of all spatial analysis - get this wrong and your entire analysis will be wrong!
 
 !!! warning "Critical Topic"
     Understanding coordinate systems is **essential** for proper GIS work. Projection mismatches are one of the most common sources of errors in GIS projects. Taking time to master this will save you countless hours of debugging later.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Distinguish between geographic and projected coordinate systems
+    - Explain what datums are and why they matter
+    - Recognize common coordinate systems (WGS84, UTM, State Plane)
+    - Identify types of projection distortion
+    - Reproject vector and raster data between coordinate systems
+    - Choose appropriate coordinate systems for analysis
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="3" data-finish="index.html" markdown>
 
-- Distinguish between geographic and projected coordinate systems
-- Explain what datums are and why they matter
-- Recognize common coordinate systems (WGS84, UTM, State Plane)
-- Identify types of projection distortion
-- Reproject vector and raster data between coordinate systems
-- Choose appropriate coordinate systems for analysis
-
----
+<section class="lesson-step" data-step="Round to flat" markdown>
 
 ## The Fundamental Challenge
 
@@ -52,7 +56,19 @@ Think about trying to flatten an orange peel - you'll either tear it, stretch it
     Check out [The True Size](https://www.thetruesize.com) to see how map projections distort the size of countries. Try dragging Greenland to the equator - you'll be surprised at how much smaller it actually is!
     <iframe src="https://thetruesize.com/#?borders=1~!MTc4MDQ1NDQ.NjY1OTM0Ng*MzYwMDAwMDA(MA~!GL*MA.MTgwMDAwMDA)Ng" width="100%" height="600px" name="The True Size of Website" scrolling="no" style="border: none; border-radius: 10px" loading="lazy" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Why does every flat map distort the Earth in some way?</p>
+
+- A curved surface can't be flattened without stretching or tearing
+- Satellites measure the Earth inaccurately
+- Maps use too few colors
+
+<p class="quiz-why">Flattening a sphere always distorts area, shape, distance or direction.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Latitude & longitude" markdown>
 
 ## Geographic Coordinate Systems
 
@@ -99,7 +115,19 @@ The graticule is the network of latitude and longitude lines covering the Earth.
   <figcaption>Geographic Coordinate Systems measure location by degrees (°) of Latitude and Longitude</figcaption>
 </figure>
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Latitude measures…</p>
+
+- The angle north or south of the Equator
+- The distance east or west of the Prime Meridian
+- Height above sea level
+
+<p class="quiz-why">Latitude runs from 0° at the Equator to 90° at the poles; longitude measures east–west.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Projected systems" markdown>
 
 ## Projected Coordinate Systems
 
@@ -139,7 +167,19 @@ A **Projected Coordinate System** transforms locations from a three-dimensional 
         - Spatial analysis
         - Local/regional mapping
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Why use a projected coordinate system for measuring area?</p>
+
+- It uses degrees
+- Its units are linear (like meters), so distances and areas make sense
+- It has no distortion anywhere
+
+<p class="quiz-why">Degrees change size with latitude; meters do not.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Projections" markdown>
 
 ## Map Projections: Types and Distortion
 
@@ -176,7 +216,19 @@ Projections attempt to represent our irregular, 3D globe on a perfectly flat 2D 
 
     **Mercator projections** preserve shape, but distort areas, while **Conic projections** preserve area, but distort shapes. Mercator projections may be more suited to *map visualization*, while Conic projections are more suited to *statistical analysis*.
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Which property does a conformal projection preserve?</p>
+
+- Distance everywhere
+- Area
+- Shape (local angles)
+
+<p class="quiz-why">Conformal projections such as Mercator keep local shapes but distort area.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Common systems" markdown>
 
 ## Coordinate Reference Systems in GIS
 
@@ -262,7 +314,38 @@ A coordinate system designed specifically for US states, with each state having 
 
 If you ever forget which bucket a CRS belongs to, check its units — degrees mean geographic, meters or feet mean projected.
 
----
+## EPSG Codes
+
+**EPSG** codes are unique numeric identifiers for coordinate reference systems, maintained by the International Association of Oil & Gas Producers (formerly European Petroleum Survey Group).
+
+### Common EPSG Codes
+
+| Coordinate System | EPSG Code | Description |
+|-------------------|-----------|-------------|
+| WGS 84 | **4326** | Geographic, lat/lon, global |
+| Web Mercator | **3857** | Google Maps, OpenStreetMap |
+| UTM Zone 10N (WGS84) | **32610** | Western California, Oregon, Washington |
+| UTM Zone 10N (NAD83) | **26910** | Same region, NAD83 datum |
+| CA State Plane Zone 3 | **2227** | San Francisco Bay Area |
+
+!!! tip "Finding EPSG codes"
+    Find information about EPSG codes and find a CRS for your project at [epsg.io](https://epsg.io){:target="_blank"}
+
+    <iframe src="https://epsg.io" width="100%" height="450px" name="EPSG" scrolling="no" style="border: none; border-radius: 10px" loading="lazy" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">EPSG:4326 refers to…</p>
+
+- Web Mercator
+- WGS84 latitude/longitude
+- UTM Zone 10N
+
+<p class="quiz-why">EPSG:4326 is the WGS84 geographic coordinate system used by GPS.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Datums" markdown>
 
 ## Datums: The Foundation
 
@@ -297,7 +380,19 @@ The same latitude/longitude can refer to different physical locations depending 
 !!! warning "Datum Mismatch = Wrong Locations"
     Always check that all your data uses the same datum! Mixing datums will cause spatial misalignment.
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">A datum defines…</p>
+
+- The map's scale bar
+- The map's color scheme
+- The model of the Earth that coordinates are measured from
+
+<p class="quiz-why">Using the wrong datum can shift data by many meters.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Reprojecting" markdown>
 
 ## Reprojection: Transforming Coordinate Systems
 
@@ -321,29 +416,6 @@ You **must** reproject when:
     GIS software may display layers together even if they're in different coordinate systems, but any measurements or analysis will be WRONG!
 
 You will learn how to reproject vector and raster data into different coordinate systems in [:octicons-arrow-right-24: Lab 3](../labs/lab03.md)
-
----
-
-## EPSG Codes
-
-**EPSG** codes are unique numeric identifiers for coordinate reference systems, maintained by the International Association of Oil & Gas Producers (formerly European Petroleum Survey Group).
-
-### Common EPSG Codes
-
-| Coordinate System | EPSG Code | Description |
-|-------------------|-----------|-------------|
-| WGS 84 | **4326** | Geographic, lat/lon, global |
-| Web Mercator | **3857** | Google Maps, OpenStreetMap |
-| UTM Zone 10N (WGS84) | **32610** | Western California, Oregon, Washington |
-| UTM Zone 10N (NAD83) | **26910** | Same region, NAD83 datum |
-| CA State Plane Zone 3 | **2227** | San Francisco Bay Area |
-
-!!! tip "Finding EPSG codes"
-    Find information about EPSG codes and find a CRS for your project at [epsg.io](https://epsg.io){:target="_blank"}
-
-    <iframe src="https://epsg.io" width="100%" height="450px" name="EPSG" scrolling="no" style="border: none; border-radius: 10px" loading="lazy" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
-
----
 
 ## Practical Examples
 
@@ -387,6 +459,19 @@ You will learn how to reproject vector and raster data into different coordinate
 
 **Why**: Equal-area projection preserves size relationships
 
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Two layers that should overlap appear far apart. What is the most likely cause?</p>
+
+- The symbology is wrong
+- The layers have too many attributes
+- Mismatched or undefined coordinate systems
+
+<p class="quiz-why">Check and fix each layer’s CRS, then reproject to a common one.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -403,16 +488,12 @@ You will learn how to reproject vector and raster data into different coordinate
 
 </div>
 
----
-
 ## Further Reading
 
 - [QGIS Documentation: Projections](https://docs.qgis.org/3.28/en/docs/gentle_gis_introduction/coordinate_reference_systems.html)
 - [ESRI: Coordinate Systems](https://pro.arcgis.com/en/pro-app/latest/help/mapping/properties/coordinate-systems-and-projections.htm)
 - [EPSG.io](https://epsg.io) - Look up any coordinate system
 - Interactive: [The True Size](https://www.thetruesize.com)
-
----
 
 ## Lab Exercise
 
@@ -430,10 +511,70 @@ You will learn how to reproject vector and raster data into different coordinate
     
     [:octicons-arrow-right-24: Go to Lab 3](../labs/lab03.md)
 
----
+<div class="review-quiz" data-title="Review Topic 3: Coordinate Systems, Map Projections, and Datums" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">The units of a geographic coordinate system are…</p>
 
-Now that you understand coordinate systems, let's learn how to create and edit spatial data:
+- Feet
+- Meters
+- Degrees
 
-[:octicons-arrow-right-24: Topic 4: Data Creation & Editing](04-data-creation.md)
+<p class="quiz-why">Geographic systems use angular units: degrees of latitude and longitude.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">UTM divides the world into…</p>
+
+- 60 zones, each 6° of longitude wide
+- 50 zones, one per US state
+- 12 zones, one per time zone
+
+<p class="quiz-why">Each UTM zone has its own transverse Mercator projection.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Which kind of projection preserves area?</p>
+
+- Equal-area
+- Conformal
+- Mercator
+
+<p class="quiz-why">Equal-area projections keep relative sizes correct but distort shapes.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Web maps like Google Maps use…</p>
+
+- Web Mercator (EPSG:3857)
+- An equal-area projection
+- State Plane
+
+<p class="quiz-why">Web Mercator makes seamless square tiles at every zoom level.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">On a Mercator map, Greenland looks…</p>
+
+- About right
+- Much larger than it really is
+- Smaller than it really is
+
+<p class="quiz-why">Mercator stretches areas more and more toward the poles.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Reprojecting data means…</p>
+
+- Transforming coordinates from one CRS into another
+- Renaming the layer
+- Changing the map colors
+
+<p class="quiz-why">The coordinates themselves are recalculated for the new system.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

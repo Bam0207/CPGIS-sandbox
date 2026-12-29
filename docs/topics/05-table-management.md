@@ -1,24 +1,28 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 5: Table Management and Joins
 
-## Overview
 
 Attribute data is just as important as spatial data! Understanding how to manage attribute tables and join external data to spatial features is essential for GIS analysis and visualization.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Understand attribute table structure and field types
+    - Perform attribute queries and selections
+    - Create and calculate new fields
+    - Execute tabular joins to add external data
+    - Perform spatial joins based on location
+    - Distinguish between one-to-one and one-to-many joins
+    - Troubleshoot common join issues
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="5" data-finish="index.html" markdown>
 
-- Understand attribute table structure and field types
-- Perform attribute queries and selections
-- Create and calculate new fields
-- Execute tabular joins to add external data
-- Perform spatial joins based on location
-- Distinguish between one-to-one and one-to-many joins
-- Troubleshoot common join issues
-
----
+<section class="lesson-step" data-step="Tables & fields" markdown>
 
 ## Understanding Attribute Tables
 
@@ -46,8 +50,6 @@ An **attribute table** stores descriptive information about spatial features. Ea
 - **Geometry**: Shape information (hidden in table)
 - **Attributes**: Descriptive data in columns
 
----
-
 ## Field Types
 
 Understanding data types is crucial for proper storage and analysis.
@@ -67,7 +69,19 @@ Understanding data types is crucial for proper storage and analysis.
     - Use **Date** for temporal data
     - Avoid storing numbers as text!
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Which field type should store ZIP codes like 01234?</p>
+
+- Text, so leading zeros are kept
+- Integer
+- Date
+
+<p class="quiz-why">Numbers drop leading zeros, and ZIP codes are labels, not quantities.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Queries" markdown>
 
 ## Attribute Queries
 
@@ -122,7 +136,19 @@ Combine multiple conditions:
 "EVENT_DATE" > '2024-01-01'
 ```
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Which query selects counties with more than 50,000 people that are in California?</p>
+
+- POP > 50000 OR STATE = 'CA'
+- POP < 50000 AND STATE = 'CA'
+- POP > 50000 AND STATE = 'CA'
+
+<p class="quiz-why">AND requires both conditions to be true.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Field calculator" markdown>
 
 ## Field Calculator
 
@@ -175,7 +201,19 @@ $length / 1609.34  // Convert meters to miles
 4. Expression: `"POPULATION" / "AREA_SQ_MI"`
 5. Calculate
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Population density is calculated as…</p>
+
+- Population ÷ area
+- Population × area
+- Area ÷ population
+
+<p class="quiz-why">Density is people per unit of area.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Tabular joins" markdown>
 
 ## Tabular Joins
 
@@ -321,7 +359,19 @@ For a successful join, you need:
 - Remove and re-add join
 - Ensure join table is loaded in project
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A tabular join needs…</p>
+
+- The same number of rows
+- A shared key field with matching values in both tables
+- Both layers to overlap in space
+
+<p class="quiz-why">Joins match records by a common ID such as a FIPS code.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Spatial joins" markdown>
 
 ## Spatial Joins
 
@@ -455,7 +505,19 @@ A **spatial join** transfers attributes between layers based on their **spatial 
     - Need to **combine features** from similar layers? → Merge
     - Need to **overlay** two polygon layers? → Union
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Counting how many schools fall in each district uses…</p>
+
+- A spatial join
+- Reprojection
+- A tabular join
+
+<p class="quiz-why">Spatial joins match features by location rather than by an ID.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="In practice" markdown>
 
 ## Practical Examples
 
@@ -501,8 +563,6 @@ A **spatial join** transfers attributes between layers based on their **spatial 
 
 **Use**: Calculate drive time to nearest service
 
----
-
 ## Summary Statistics
 
 After joins, you often want to **summarize** data:
@@ -521,8 +581,6 @@ After joins, you often want to **summarize** data:
 **Tools**:
 - QGIS: **Statistics by categories** or **Group stats**
 - ArcGIS Pro: **Summary Statistics** or **Dissolve** with statistics
-
----
 
 ## Best Practices
 
@@ -549,7 +607,19 @@ After joins, you often want to **summarize** data:
 4. **✅ Save results** - Export to new layer
 5. **✅ Remove unsuccessful matches** - Clean if needed
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">After a join, many rows show NULL. A likely cause is…</p>
+
+- The symbology is wrong
+- The map is zoomed out
+- Key values don't match exactly (text vs number, extra spaces)
+
+<p class="quiz-why">Check that key fields share the same type and formatting.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -566,15 +636,11 @@ After joins, you often want to **summarize** data:
 
 </div>
 
----
-
 ## Further Reading
 
 - [QGIS: Joins](https://docs.qgis.org/3.28/en/docs/user_manual/working_with_vector/vector_properties.html#joins-properties)
 - [ArcGIS Pro: Joins and Relates](https://pro.arcgis.com/en/pro-app/latest/help/data/tables/joins-and-relates.htm)
 - [Spatial Join Concepts](https://www.qgistutorials.com/en/docs/3/performing_spatial_joins.html)
-
----
 
 ## Lab Exercise
 
@@ -593,10 +659,70 @@ After joins, you often want to **summarize** data:
     
     [:octicons-arrow-right-24: Go to Lab 5](../labs/lab05.md)
 
----
+<div class="review-quiz" data-title="Review Topic 5: Table Management and Joins" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">The OR operator returns features that…</p>
 
-You've mastered vector operations! Now let's dive into vector geoprocessing tools:
+- Meet none of the conditions
+- Meet at least one of the conditions
+- Meet all of the conditions
 
-[:octicons-arrow-right-24: Topic 6: Vector Geoprocessing](06-vector-geoprocessing.md)
+<p class="quiz-why">OR widens a selection; AND narrows it.</p>
+</div>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">A tabular join matches by ___; a spatial join matches by ___.</p>
+
+- Color; size
+- Location; shared attribute values
+- Shared attribute values; location
+
+<p class="quiz-why">That is the key difference between the two.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">A one-to-many join…</p>
+
+- Matches one feature to several records in the other table
+- Deletes the extra rows
+- Can never happen
+
+<p class="quiz-why">Plan for it: summarize first or use a relate.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Summary statistics like mean and sum are calculated on…</p>
+
+- A field's values across features
+- Layer names
+- The map projection
+
+<p class="quiz-why">They summarize a column of the attribute table.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Which field type suits an area value like 12.75 km²?</p>
+
+- Decimal (double/real)
+- Boolean
+- Integer
+
+<p class="quiz-why">Integers would drop the decimal part.</p>
+</div>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Before joining, you should check…</p>
+
+- That the layer is symbolized
+- That labels are turned on
+- That the key fields share the same type and format
+
+<p class="quiz-why">Most failed joins come from mismatched keys.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

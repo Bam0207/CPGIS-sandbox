@@ -1,24 +1,28 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 10: Remote Sensing Fundamentals
 
-## Overview
 
 Remote sensing is the science of obtaining information about Earth from a distance using satellites, aircraft, and drones. It provides critical data for monitoring vegetation, land cover, water resources, climate, and environmental change.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Understand the electromagnetic spectrum and spectral bands
+    - Distinguish between active and passive remote sensing
+    - Work with multispectral satellite imagery
+    - Calculate and interpret spectral indices (NDVI, NDWI, etc.)
+    - Understand the resolution trade-off (spatial, temporal, spectral)
+    - Download and process satellite data
+    - Apply remote sensing to environmental problems
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="10" data-finish="index.html" markdown>
 
-- Understand the electromagnetic spectrum and spectral bands
-- Distinguish between active and passive remote sensing
-- Work with multispectral satellite imagery
-- Calculate and interpret spectral indices (NDVI, NDWI, etc.)
-- Understand the resolution trade-off (spatial, temporal, spectral)
-- Download and process satellite data
-- Apply remote sensing to environmental problems
-
----
+<section class="lesson-step" data-step="What is remote sensing" markdown>
 
 ## What is Remote Sensing?
 
@@ -49,8 +53,6 @@ By the end of this topic, you should be able to:
 
 !!! quote "Scale of Data"
     Satellites generate **>10 TB of data per day**. We need GIS skills to make sense of it!
-
----
 
 ## The Electromagnetic Spectrum
 
@@ -99,7 +101,19 @@ By the end of this topic, you should be able to:
 
 **This is the foundation of remote sensing analysis!**
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which part of the spectrum is invisible to us but great for studying vegetation?</p>
+
+- Blue
+- Near-infrared
+- Green
+
+<p class="quiz-why">Healthy leaves reflect strongly in near-infrared.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Passive & active" markdown>
 
 ## Types of Remote Sensing
 
@@ -159,7 +173,18 @@ By the end of this topic, you should be able to:
 - Requires specialized sensors
 - Expensive
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Radar and LiDAR are ___ sensors.</p>
+
+- Passive (they rely on sunlight)
+- Active (they send their own energy)
+
+<p class="quiz-why">Active sensors can work at night and through clouds (radar).</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Bands" markdown>
 
 ## Spectral Bands
 
@@ -206,7 +231,19 @@ A **band** is a specific range of wavelengths that a sensor can detect.
 - **Natural Color** (SWIR-NIR-Green): Enhanced natural
 - **Vegetation Analysis** (NIR-SWIR-Red): Vegetation health
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">A true-color image uses which bands?</p>
+
+- Near-infrared, red and green
+- Shortwave infrared only
+- Red, green and blue
+
+<p class="quiz-why">True color matches what our eyes see.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Satellites" markdown>
 
 ## Major Satellite Missions
 
@@ -283,8 +320,6 @@ A **band** is a specific range of wavelengths that a sensor can detect.
 | **Planet** | 3m | Daily | 4 | High-res monitoring |
 | **WorldView** | 0.3m | On demand | 8 | Very high detail |
 
----
-
 ## Resolution Trade-offs
 
 ### The 4 Types of Resolution
@@ -320,7 +355,19 @@ A **band** is a specific range of wavelengths that a sensor can detect.
 
 **Choose based on your needs!**
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Temporal resolution means…</p>
+
+- Number of bands
+- How often a sensor revisits the same place
+- Pixel size
+
+<p class="quiz-why">Sentinel-2 revisits about every 5 days.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Indices" markdown>
 
 ## Spectral Indices
 
@@ -502,7 +549,19 @@ EVI = 2.5 * (NIR - Red) / (NIR + 6*Red - 7.5*Blue + 1)
 - NDVI declining, NDBI increasing
 - Track development over years
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">NDVI is calculated as…</p>
+
+- (NIR − Red) / (NIR + Red)
+- NIR × Red
+- (Red − NIR) / (Red + NIR)
+
+<p class="quiz-why">Values range from −1 to +1.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Using imagery" markdown>
 
 ## Working with Satellite Data
 
@@ -546,8 +605,6 @@ EVI = 2.5 * (NIR - Red) / (NIR + 6*Red - 7.5*Blue + 1)
 6. **Index calculation** - NDVI, NDWI, etc.
 
 **Good news**: Landsat Collection 2 and Sentinel-2 L2A are already atmospherically corrected!
-
----
 
 ## Practical Applications
 
@@ -612,8 +669,6 @@ EVI = 2.5 * (NIR - Red) / (NIR + 6*Red - 7.5*Blue + 1)
 - Compare to baseline
 - Assess damage
 
----
-
 ## Change Detection
 
 ### Temporal Analysis
@@ -660,8 +715,6 @@ dNDVI = NDVI_2025 - NDVI_2024
 
 **Result**: Map and quantify vegetation loss
 
----
-
 ## Best Practices
 
 ### Data Selection
@@ -692,7 +745,19 @@ dNDVI = NDVI_2025 - NDVI_2024
 4. **✅ Visual inspection** - Always check results
 5. **✅ Statistical validation** - Accuracy assessment
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">For change detection, images should ideally come from…</p>
+
+- The same season, to avoid seasonal differences
+- Nighttime only
+- Any random dates
+
+<p class="quiz-why">Otherwise you may "detect" spring green-up instead of real change.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -710,16 +775,12 @@ dNDVI = NDVI_2025 - NDVI_2024
 
 </div>
 
----
-
 ## Further Reading
 
 - [NASA EarthData](https://earthdata.nasa.gov/)
 - [Copernicus Open Access Hub](https://dataspace.copernicus.eu/)
 - [USGS Landsat Missions](https://www.usgs.gov/landsat-missions)
 - [Awesome Spectral Indices](https://awesome-ee-spectral-indices.readthedocs.io/)
-
----
 
 ## Lab Exercise
 
@@ -738,10 +799,68 @@ dNDVI = NDVI_2025 - NDVI_2024
     
     [:octicons-arrow-right-24: Go to Lab 10](../labs/lab10.md)
 
----
+<div class="review-quiz" data-title="Review Topic 10: Remote Sensing Fundamentals" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Most Landsat bands have pixels of about…</p>
 
-You've completed the core analytical topics! Next, we'll explore more advanced applications:
+- 30 m
+- 1 km
+- 1 cm
 
-[:octicons-arrow-right-24: Topic 11: Interpolation & Zonal Statistics](11-interpolation.md)
+<p class="quiz-why">Landsat balances detail with a long record since 1972.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Sentinel-2 is operated by…</p>
+
+- NASA alone
+- ESA (Copernicus)
+- Google
+
+<p class="quiz-why">Its data are free, like Landsat.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">NDVI values near +1 suggest…</p>
+
+- Dense, healthy vegetation
+- Bare rock
+- Water
+
+<p class="quiz-why">Water and clouds give negative values.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Passive sensors detect…</p>
+
+- Reflected sunlight or emitted energy
+- Their own laser pulses
+
+<p class="quiz-why">Optical satellites like Landsat are passive.</p>
+</div>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">The four kinds of resolution are spatial, spectral, temporal and…</p>
+
+- Emotional
+- Political
+- Radiometric
+
+<p class="quiz-why">Radiometric resolution is how finely brightness is recorded.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Cloud cover is mostly a problem for…</p>
+
+- Optical sensors
+- Radar
+
+<p class="quiz-why">Radar wavelengths pass through clouds.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

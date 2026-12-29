@@ -1,23 +1,27 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 14: Modern Mapmaking and Web GIS
 
-## Overview
 
 The web has transformed how we share and interact with maps. Web GIS enables interactive maps accessible to anyone with a browser, democratizing geographic information and enabling real-time collaboration.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Understand web mapping fundamentals
+    - Distinguish between web maps and desktop GIS
+    - Create interactive online maps
+    - Use ArcGIS Online or similar web platforms
+    - Share GIS data and maps via the web
+    - Understand mobile GIS capabilities
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="14" data-finish="index.html" markdown>
 
-- Understand web mapping fundamentals
-- Distinguish between web maps and desktop GIS
-- Create interactive online maps
-- Use ArcGIS Online or similar web platforms
-- Share GIS data and maps via the web
-- Understand mobile GIS capabilities
-
----
+<section class="lesson-step" data-step="Web GIS" markdown>
 
 ## Web GIS Fundamentals
 
@@ -61,8 +65,6 @@ By the end of this topic, you should be able to:
 - Advanced geoprocessing
 - Offline work
 - Full customization
-
----
 
 ## Web Mapping Platforms
 
@@ -111,7 +113,19 @@ By the end of this topic, you should be able to:
 - Great for analysis
 - Beautiful visualizations
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A main advantage of web GIS over desktop GIS is…</p>
+
+- It runs every analysis faster
+- Anyone with a browser can view and use the map
+- It never needs the internet
+
+<p class="quiz-why">Web maps reach people without GIS software.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="ArcGIS Online" markdown>
 
 ## ArcGIS Online (AGOL)
 
@@ -214,7 +228,19 @@ Combine maps with narrative text, images, and multimedia to tell compelling stor
 - Public health surveillance
 - Election results
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">StoryMaps are designed to…</p>
+
+- Store GPS logs
+- Edit rasters
+- Combine maps with text and media to tell a story
+
+<p class="quiz-why">They are great for sharing results with the public.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Mobile & sharing" markdown>
 
 ## Mobile GIS
 
@@ -252,8 +278,6 @@ Combine maps with narrative text, images, and multimedia to tell compelling stor
 - GPS coordinates recorded
 - Data immediately available
 - Less data entry errors
-
----
 
 ## Sharing Maps
 
@@ -293,7 +317,19 @@ https://arcg.is/xyz123?center=-120.5,35.3&level=12
 - Print on posters
 - Scan to open map
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">To put a web map on another website you usually…</p>
+
+- Embed it with an iframe or share link
+- Email the shapefile
+- Print it
+
+<p class="quiz-why">Embedding keeps the map live and interactive.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Interactive maps" markdown>
 
 ## Creating Interactive Maps
 
@@ -325,8 +361,6 @@ https://arcg.is/xyz123?center=-120.5,35.3&level=12
 
 **Result**: Interactive map with marker!
 
----
-
 ## Web Map Tiles
 
 ### How Web Maps Work
@@ -350,7 +384,19 @@ https://arcg.is/xyz123?center=-120.5,35.3&level=12
 - Mapbox
 - ESRI
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Web maps load quickly because they use…</p>
+
+- No data at all
+- Pre-made tiles at each zoom level
+- One huge image
+
+<p class="quiz-why">Only the tiles in view are downloaded.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Good web maps" markdown>
 
 ## Best Practices for Web Maps
 
@@ -391,8 +437,6 @@ https://arcg.is/xyz123?center=-120.5,35.3&level=12
 - Offline capability when possible
 - Simplified interface
 
----
-
 ## Future of Web GIS
 
 ### Emerging Trends
@@ -422,7 +466,19 @@ https://arcg.is/xyz123?center=-120.5,35.3&level=12
 - Reduce latency
 - IoT integration
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">A good web map design practice is to…</p>
+
+- Show every layer at once
+- Use tiny text on phones
+- Keep layers few and the message clear
+
+<p class="quiz-why">Simple maps load faster and read better.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -440,16 +496,12 @@ https://arcg.is/xyz123?center=-120.5,35.3&level=12
 
 </div>
 
----
-
 ## Further Reading
 
 - [ArcGIS Online Documentation](https://doc.arcgis.com/en/arcgis-online/)
 - [Leaflet Tutorials](https://leafletjs.com/examples.html)
 - [Mapbox GL JS Guide](https://docs.mapbox.com/mapbox-gl-js/)
 - [StoryMaps Best Practices](https://storymaps.arcgis.com/)
-
----
 
 ## Lab Exercise
 
@@ -468,10 +520,66 @@ https://arcg.is/xyz123?center=-120.5,35.3&level=12
     
     [:octicons-arrow-right-24: Go to Lab 14](../labs/lab14.md)
 
----
+<div class="review-quiz" data-title="Review Topic 14: Modern Mapmaking and Web GIS" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Leaflet is…</p>
 
-You've learned modern mapmaking! Time to synthesize everything:
+- A raster format
+- An open-source JavaScript library for web maps
+- A GPS unit
 
-[:octicons-arrow-right-24: Topic 15: Course Synthesis](15-synthesis.md)
+<p class="quiz-why">It powers the interactive map in Topic 1.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Dashboards are best for…</p>
+
+- Writing essays
+- Monitoring key numbers and maps at a glance
+
+<p class="quiz-why">They update as the data changes.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Most web tile maps use which projection?</p>
+
+- Web Mercator
+- An equal-area projection
+
+<p class="quiz-why">It makes square tiles at every zoom level.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Mobile GIS apps like Field Maps or QField let you…</p>
+
+- Only view printed maps
+- Collect and edit data in the field
+
+<p class="quiz-why">Edits sync back to the main database.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">To speed up a slow web map you could…</p>
+
+- Add more layers
+- Simplify geometry and limit the number of features
+
+<p class="quiz-why">Less data to draw means faster maps.</p>
+</div>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">A web map's basemap is…</p>
+
+- The legend
+- The title
+- The background reference map under your layers
+
+<p class="quiz-why">Streets, imagery or terrain are common basemaps.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

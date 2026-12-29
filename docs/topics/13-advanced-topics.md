@@ -1,23 +1,27 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 13: Advanced GIS Topics
 
-## Overview
 
 This topic introduces advanced GIS capabilities including 3D analysis, network analysis, geocoding, and integration with other tools like Microsoft Excel.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Understand 3D GIS and terrain visualization
+    - Perform basic network analysis
+    - Geocode addresses to create point data
+    - Integrate GIS with Excel and other tools
+    - Recognize advanced analysis capabilities
+    - Know when to apply specialized GIS tools
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="13" data-finish="index.html" markdown>
 
-- Understand 3D GIS and terrain visualization
-- Perform basic network analysis
-- Geocode addresses to create point data
-- Integrate GIS with Excel and other tools
-- Recognize advanced analysis capabilities
-- Know when to apply specialized GIS tools
-
----
+<section class="lesson-step" data-step="3D GIS" markdown>
 
 ## 3D GIS and Visualization
 
@@ -53,7 +57,19 @@ By the end of this topic, you should be able to:
 - Flood modeling
 - Solar analysis
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which data source is common for detailed 3D terrain and building models?</p>
+
+- Census tables
+- LiDAR point clouds
+- GPX tracks
+
+<p class="quiz-why">LiDAR measures millions of 3D points.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Networks" markdown>
 
 ## Network Analysis
 
@@ -102,7 +118,19 @@ By the end of this topic, you should be able to:
 - ArcGIS Pro: Network Analyst extension
 - pgRouting (PostgreSQL/PostGIS)
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Finding the fastest route between two addresses is a ___ problem.</p>
+
+- Interpolation
+- Reclassification
+- Network (routing)
+
+<p class="quiz-why">Network analysis works on connected lines with travel costs.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Geocoding" markdown>
 
 ## Geocoding
 
@@ -149,7 +177,19 @@ By the end of this topic, you should be able to:
 
 **Batch geocoding**: Process many addresses at once
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Geocoding converts…</p>
+
+- Rasters into vectors
+- Addresses into map coordinates
+- Degrees into meters
+
+<p class="quiz-why">Reverse geocoding goes from coordinates to an address.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Excel & Python" markdown>
 
 ## GIS and Microsoft Excel Integration
 
@@ -232,8 +272,6 @@ By the end of this topic, you should be able to:
 - Present statistics
 - Dashboard creation
 
----
-
 ## Python for GIS Automation
 
 ### Why Python?
@@ -281,7 +319,19 @@ large_counties = gdf[gdf['area_km2'] > 1000]
 large_counties.to_file('large_counties.gpkg')
 ```
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">A big reason to use Python in GIS is…</p>
+
+- Automating repetitive tasks
+- Making maps more colorful
+- It's required for every map
+
+<p class="quiz-why">A script can repeat a process for hundreds of files.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Models & analysis" markdown>
 
 ## Model Builder / Graphical Modeler
 
@@ -303,8 +353,6 @@ large_counties.to_file('large_counties.gpkg')
 - Multi-step analyses
 - Batch processing
 - Standardized workflows
-
----
 
 ## Advanced Analysis Techniques
 
@@ -340,7 +388,19 @@ large_counties.to_file('large_counties.gpkg')
 - Wildlife migration
 - Climate change
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Spatial statistics such as hot spot analysis find…</p>
+
+- Statistically significant clusters
+- Projection errors
+- File names
+
+<p class="quiz-why">They test whether a pattern is more than chance.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -357,16 +417,12 @@ large_counties.to_file('large_counties.gpkg')
 
 </div>
 
----
-
 ## Further Reading
 
 - [QGIS 3D Views](https://docs.qgis.org/latest/en/docs/user_manual/map_views/3d_map_view.html)
 - [Network Analysis in QGIS](https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/networkanalysis.html)
 - [GeoPandas Documentation](https://geopandas.org/)
 - [ArcGIS Pro Network Analyst](https://pro.arcgis.com/en/pro-app/latest/help/analysis/networks/what-is-network-analyst-.htm)
-
----
 
 ## Lab Exercise
 
@@ -384,10 +440,68 @@ large_counties.to_file('large_counties.gpkg')
     
     [:octicons-arrow-right-24: Go to Lab 13](../labs/lab13.md)
 
----
+<div class="review-quiz" data-title="Review Topic 13: Advanced GIS Topics" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A network dataset needs…</p>
 
-You've explored advanced tools! Now learn about modern web mapping:
+- Only polygons
+- Connected lines and junctions, often with costs like travel time
 
-[:octicons-arrow-right-24: Topic 14: Modern Mapmaking](14-modern-mapmaking.md)
+<p class="quiz-why">Costs let the tool find the cheapest path.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Reverse geocoding turns…</p>
+
+- Coordinates into an address
+- Addresses into coordinates
+
+<p class="quiz-why">Your phone does this when it names where you are.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">To bring an Excel table of points into GIS you need…</p>
+
+- Columns of X/Y (longitude/latitude) coordinates
+- A basemap
+- A legend
+
+<p class="quiz-why">The GIS uses those columns to place points.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">GeoPandas is…</p>
+
+- A Python library for working with vector data
+- A satellite
+- A file format
+
+<p class="quiz-why">It adds geometry to pandas tables.</p>
+</div>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Service area analysis finds…</p>
+
+- The wettest month
+- The steepest slope
+- Areas reachable within a set time or distance
+
+<p class="quiz-why">For example, everywhere within 5 minutes of a fire station.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">3D scenes often use ___ to raise features to their height.</p>
+
+- Geocoding
+- Extrusion
+- Clipping
+
+<p class="quiz-why">Building footprints extruded by height become 3D blocks.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

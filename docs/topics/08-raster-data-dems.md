@@ -1,25 +1,29 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 8: Raster Data and DEMs
 
-## Overview
 
 Raster data represents the world as a grid of cells (pixels), each containing a value. From satellite imagery to elevation models, rasters are fundamental for environmental analysis, remote sensing, and surface modeling.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Understand raster data structure and characteristics
+    - Distinguish between continuous and discrete rasters
+    - Work with multispectral satellite imagery
+    - Understand spatial resolution and its implications
+    - Create and analyze Digital Elevation Models (DEMs)
+    - Extract terrain derivatives (slope, aspect, hillshade)
+    - Generate contour lines from elevation data
+    - Choose appropriate raster data for analysis
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="8" data-finish="index.html" markdown>
 
-- Understand raster data structure and characteristics
-- Distinguish between continuous and discrete rasters
-- Work with multispectral satellite imagery
-- Understand spatial resolution and its implications
-- Create and analyze Digital Elevation Models (DEMs)
-- Extract terrain derivatives (slope, aspect, hillshade)
-- Generate contour lines from elevation data
-- Choose appropriate raster data for analysis
-
----
+<section class="lesson-step" data-step="What is raster" markdown>
 
 ## What is Raster Data?
 
@@ -42,8 +46,6 @@ By the end of this topic, you should be able to:
 
 !!! note "Etymology"
     "Raster" comes from Latin meaning "screen" - think of your computer screen as a grid of pixels!
-
----
 
 ## Raster Data Structure
 
@@ -87,7 +89,19 @@ Every raster has:
 - **MODIS**: 250m-1km (regional/global)
 - **Climate models**: 10-50km (atmospheric processes)
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">A 30 m raster means…</p>
+
+- It has 30 bands
+- Each cell covers 30 m × 30 m on the ground
+- The image is 30 pixels wide
+
+<p class="quiz-why">Cell size is the spatial resolution.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Raster types" markdown>
 
 ## Types of Raster Data
 
@@ -136,7 +150,18 @@ Every raster has:
 ![Discrete Raster Example](../images/discrete-raster.png)
 *Land cover map showing discrete categories*
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Elevation is a ___ raster; land cover is a ___ raster.</p>
+
+- discrete; continuous
+- continuous; discrete
+
+<p class="quiz-why">Elevation varies smoothly; land cover has categories.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="DEMs" markdown>
 
 ## Digital Elevation Models (DEMs)
 
@@ -169,7 +194,19 @@ A **Digital Elevation Model (DEM)** is a raster dataset where each cell value re
 !!! tip "Quick DEM Downloads"
     For SRTM 30m DEMs worldwide, use: [dwtkns.com/srtm30m](https://dwtkns.com/srtm30m)
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Each cell in a DEM stores…</p>
+
+- A color name
+- An elevation value
+- A road name
+
+<p class="quiz-why">DEM stands for digital elevation model.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Terrain" markdown>
 
 ## Terrain Analysis
 
@@ -306,7 +343,19 @@ Find south-facing slopes for:
     - Hillshade
     - Contour
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Aspect describes…</p>
+
+- The compass direction a slope faces
+- Simulated shading
+- How steep a slope is
+
+<p class="quiz-why">Slope is steepness; aspect is direction.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Imagery" markdown>
 
 ## Multispectral Imagery
 
@@ -343,7 +392,19 @@ Satellite sensors capture images in multiple **spectral bands** (wavelengths of 
 !!! tip "Why False Color?"
     Healthy vegetation reflects strongly in NIR (which we can't see). By displaying NIR as red, vegetation "pops" visually - making it easy to identify forests, crops, and plant health!
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">In a common false-color composite, healthy vegetation appears…</p>
+
+- Bright red
+- Blue
+- Black
+
+<p class="quiz-why">Plants reflect strongly in near-infrared, which is shown as red.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Working with rasters" markdown>
 
 ## Raster File Formats
 
@@ -362,8 +423,6 @@ Satellite sensors capture images in multiple **spectral bands** (wavelengths of 
     - Preserves georeferencing
     - Can compress without data loss
     - Works in all GIS software
-
----
 
 ## Raster Metadata
 
@@ -387,8 +446,6 @@ Essential information about a raster:
 - Acquisition date
 - Processing level
 - Cloud cover (for imagery)
-
----
 
 ## Working with Rasters: Best Practices
 
@@ -440,8 +497,6 @@ Rasters can be HUGE!
 - Compress (LZW compression in GeoTIFF)
 - Use pyramids for faster display
 
----
-
 ## Raster vs Vector: When to Use Which?
 
 | Scenario | Best Choice | Why |
@@ -454,8 +509,6 @@ Rasters can be HUGE!
 | **Political boundaries** | Vector | Precise lines |
 | **Continuous phenomena** | Raster | Temperature, elevation |
 | **Discrete objects** | Vector | Buildings, parcels |
-
----
 
 ## Common Applications
 
@@ -483,7 +536,19 @@ Rasters can be HUGE!
 - **Development suitability**: Slope + land use
 - **Line of sight**: Communications towers
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">NoData cells represent…</p>
+
+- Water
+- Zero elevation
+- Places with no valid measurement
+
+<p class="quiz-why">Treating NoData as zero gives wrong results.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -501,16 +566,12 @@ Rasters can be HUGE!
 
 </div>
 
----
-
 ## Further Reading
 
 - [QGIS Raster Guide](https://docs.qgis.org/3.28/en/docs/user_manual/working_with_raster/)
 - [USGS 3DEP DEMs](https://www.usgs.gov/3d-elevation-program)
 - [Landsat Missions](https://landsat.gsfc.nasa.gov/)
 - [Copernicus Data Space](https://dataspace.copernicus.eu/)
-
----
 
 ## Lab Exercise
 
@@ -529,10 +590,70 @@ Rasters can be HUGE!
     
     [:octicons-arrow-right-24: Go to Lab 8](../labs/lab08.md)
 
----
+<div class="review-quiz" data-title="Review Topic 8: Raster Data and DEMs" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Hillshade…</p>
 
-Now that you understand raster data, let's learn how to analyze it:
+- Counts cells
+- Measures steepness
+- Simulates light and shadow on terrain
 
-[:octicons-arrow-right-24: Topic 9: Raster Analysis](09-raster-analysis.md)
+<p class="quiz-why">It makes relief easy to see.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Contour lines connect…</p>
+
+- Rivers
+- Points of equal elevation
+- Roads
+
+<p class="quiz-why">Close contours mean steep ground.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">GeoTIFF is…</p>
+
+- A common raster format with built-in georeferencing
+- A vector format
+- A plain text file
+
+<p class="quiz-why">It stores the grid and where it sits on Earth.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Halving the cell size (30 m to 15 m) gives about…</p>
+
+- Half as many cells
+- Four times as many cells
+- The same number of cells
+
+<p class="quiz-why">Both rows and columns double.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Slope is usually expressed in…</p>
+
+- Degrees or percent
+- Hours
+- Bands
+
+<p class="quiz-why">Both are common; know which one your tool uses.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Multispectral imagery records…</p>
+
+- Sound
+- Several bands across the electromagnetic spectrum
+- Only one visible band
+
+<p class="quiz-why">Extra bands like near-infrared reveal what eyes cannot see.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

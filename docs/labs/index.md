@@ -7,7 +7,7 @@ hide:
 
 <div class="cp-meadow" markdown>
 <h1 class="cp-landing-title"><span>Labs</span></h1>
-<p class="cp-landing-sub">Hands-on practice in QGIS or ArcGIS Pro. Each lab follows its topic. You've finished <strong data-labs-count>0</strong> of 12. <a href="overview.html">How labs work →</a></p>
+<p class="cp-landing-sub">Hands-on practice in QGIS or ArcGIS Pro. Each lab follows its topic.<span class="cp-landing-progress">You've finished <strong data-labs-count>0</strong> of 12 · <a href="overview.html">How labs work →</a></span></p>
 <div class="topic-cards">
 <a class="topic-card topic-card--lab" data-lab-card="1" href="lab01.html"><span class="topic-card__num">1</span><span class="topic-card__title">First Map</span><span class="topic-card__status">Not started</span></a>
 <a class="topic-card topic-card--lab" data-lab-card="2" href="lab02.html"><span class="topic-card__num">2</span><span class="topic-card__title">Vector Data</span><span class="topic-card__status">Not started</span></a>

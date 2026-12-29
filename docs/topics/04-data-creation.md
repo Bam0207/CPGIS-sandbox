@@ -1,24 +1,28 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 4: Data Creation and Editing
 
-## Overview
 
 Creating and editing spatial data is a fundamental GIS skill. Whether digitizing features from imagery, collecting field data, or cleaning existing datasets, you need to understand how to create accurate, high-quality spatial data.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Create new point, line, and polygon features
+    - Edit existing feature geometry and attributes
+    - Use snapping and topology tools for accuracy
+    - Understand topology rules and relationships
+    - Digitize features from imagery and maps
+    - Calculate geometry attributes (area, length)
+    - Fix common data quality issues
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="4" data-finish="index.html" markdown>
 
-- Create new point, line, and polygon features
-- Edit existing feature geometry and attributes
-- Use snapping and topology tools for accuracy
-- Understand topology rules and relationships
-- Digitize features from imagery and maps
-- Calculate geometry attributes (area, length)
-- Fix common data quality issues
-
----
+<section class="lesson-step" data-step="Why create data" markdown>
 
 ## Why Create Your Own Data?
 
@@ -30,8 +34,6 @@ Sometimes the data you need simply doesn't exist! You may need to:
 - **Update outdated datasets** with current information
 - **Combine data** from multiple sources into new layers
 - **Fix errors** in existing datasets
-
----
 
 ## Vector Data Creation Methods
 
@@ -93,7 +95,19 @@ Sometimes the data you need simply doesn't exist! You may need to:
 - Customer locations from database
 - Historical address records
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Turning street addresses into points on a map is called…</p>
+
+- Digitizing
+- Buffering
+- Geocoding
+
+<p class="quiz-why">Geocoding matches addresses to coordinates.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Making features" markdown>
 
 ## Creating Features in GIS
 
@@ -182,7 +196,19 @@ Sometimes the data you need simply doesn't exist! You may need to:
    - Fill attributes
    - Use advanced tools as needed
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">To create a polygon you…</p>
+
+- Click vertices around the shape, then finish to close it
+- Draw a single straight segment
+- Click once on the map
+
+<p class="quiz-why">The last vertex joins back to the first to close the polygon.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Editing tools" markdown>
 
 ## Essential Digitizing Tools
 
@@ -220,8 +246,6 @@ Sometimes the data you need simply doesn't exist! You may need to:
 
 !!! tip "Topology = Clean Data"
     Using topology tools during editing prevents most data quality issues! Much easier than fixing them later.
-
----
 
 ## Advanced Editing Tools
 
@@ -301,7 +325,19 @@ Sometimes the data you need simply doesn't exist! You may need to:
 2. When you reach existing boundary, stop
 3. Tool auto-completes along shared edge
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">What does snapping do?</p>
+
+- Pulls a new vertex onto a nearby vertex or edge so features connect exactly
+- Deletes small features
+- Changes the projection
+
+<p class="quiz-why">Snapping prevents tiny gaps and overlaps between neighbors.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Topology" markdown>
 
 ## Topology Rules
 
@@ -344,7 +380,19 @@ Sometimes the data you need simply doesn't exist! You may need to:
 - Thin polygons from imperfect digitizing
 - Fix: Merge with adjacent polygon or delete
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which is a typical topology error?</p>
+
+- A field holding text values
+- Gaps or overlaps between neighboring parcels
+- A layer with a long name
+
+<p class="quiz-why">Topology rules check spatial relationships such as must-not-overlap.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Calculations" markdown>
 
 ## Calculating Geometry Attributes
 
@@ -394,8 +442,6 @@ For polygons:
 
 **Expression**: `$perimeter`
 
----
-
 ## Field Calculator & Attribute Editing
 
 ### Creating New Fields
@@ -440,7 +486,19 @@ CASE
 END
 ```
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Before calculating area in square meters, your layer should be in…</p>
+
+- A projected CRS with meter units
+- Any CRS: it makes no difference
+- A geographic CRS in degrees
+
+<p class="quiz-why">Areas calculated in degrees are meaningless.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Data quality" markdown>
 
 ## Best Practices for Data Creation
 
@@ -473,8 +531,6 @@ END
 4. **✅ Calculate geometry** - Area, length, etc.
 5. **✅ Document metadata** - When, how, why created
 6. **✅ Set appropriate symbology** - Make it readable
-
----
 
 ## Data Quality Issues & Fixes
 
@@ -536,8 +592,6 @@ END
 - Delete extra features
 - Use "Remove Duplicate Vertices" tool
 
----
-
 ## Digitizing from Different Sources
 
 ### From Aerial Imagery
@@ -579,7 +633,19 @@ END
 4. Reproject if needed
 5. Clean up track noise if necessary
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">A polygon whose boundary crosses itself is…</p>
+
+- A multipart point
+- Perfectly valid
+- Self-intersecting (invalid geometry)
+
+<p class="quiz-why">Invalid geometry breaks many tools; fix it before analysis.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -597,15 +663,11 @@ END
 
 </div>
 
----
-
 ## Further Reading
 
 - [QGIS Digitizing Tutorial](https://docs.qgis.org/3.28/en/docs/training_manual/create_vector_data/)
 - [ArcGIS Pro: Edit Features](https://pro.arcgis.com/en/pro-app/latest/help/editing/overview-of-desktop-editing.htm)
 - [Topology in GIS](https://docs.qgis.org/3.28/en/docs/user_manual/working_with_vector/vector_properties.html#topology)
-
----
 
 ## Lab Exercise
 
@@ -625,10 +687,70 @@ END
     
     [:octicons-arrow-right-24: Go to Lab 4](../labs/lab04.md)
 
----
+<div class="review-quiz" data-title="Review Topic 4: Data Creation and Editing" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which tool reshapes a feature by moving its individual vertices?</p>
 
-Now that you can create spatial data, let's learn how to manage and join attribute tables:
+- Merge
+- The vertex tool
+- Buffer
 
-[:octicons-arrow-right-24: Topic 5: Table Management & Joins](05-table-management.md)
+<p class="quiz-why">The vertex tool lets you move, add or delete vertices.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Combining two adjacent polygons into one feature uses…</p>
+
+- Rotate
+- Merge
+- Split
+
+<p class="quiz-why">Merge joins selected features into one.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Collecting coordinates in the field with a receiver is called…</p>
+
+- Geocoding
+- GPS/GNSS collection
+- Topology checking
+
+<p class="quiz-why">Field receivers record positions directly.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Snapping tolerance controls…</p>
+
+- How close the cursor must be before it snaps
+- The size of the map
+- How many decimals are stored
+
+<p class="quiz-why">Too large a tolerance snaps to the wrong features; too small never snaps.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Topology describes…</p>
+
+- The elevation of features
+- Spatial relationships like connectivity and adjacency
+- The colors of a map
+
+<p class="quiz-why">Topology is about how features touch, connect and share boundaries.</p>
+</div>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Why are duplicate features a problem?</p>
+
+- They make labels bigger
+- They change the CRS
+- They get double-counted in totals and counts
+
+<p class="quiz-why">Duplicates silently inflate any summary.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

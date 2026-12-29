@@ -1,22 +1,26 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 15: Synthesis and Moving Forward
 
-## Overview
 
 This final topic brings together everything you've learned, helps you see the big picture, and prepares you for using GIS in your career or further studies.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Connect concepts across the entire course
+    - Recognize when to apply different GIS techniques
+    - Plan complete GIS projects independently
+    - Continue learning GIS after this course
+    - Apply GIS to your field of interest
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="15" data-finish="index.html" markdown>
 
-- Connect concepts across the entire course
-- Recognize when to apply different GIS techniques
-- Plan complete GIS projects independently
-- Continue learning GIS after this course
-- Apply GIS to your field of interest
-
----
+<section class="lesson-step" data-step="Your toolkit" markdown>
 
 ## The GIS Toolkit: What You've Learned
 
@@ -84,7 +88,19 @@ By the end of this topic, you should be able to:
 
 **When to use**: Specialized applications, sharing results
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which group of topics covers data models and coordinate systems?</p>
+
+- Raster analysis
+- Foundations (Topics 1–3)
+- Advanced techniques
+
+<p class="quiz-why">Everything else builds on these foundations.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Choosing an approach" markdown>
 
 ## The GIS Decision Tree
 
@@ -117,8 +133,6 @@ What's your question?
 └─ Complex MULTI-STEP analysis?
    └─ Topic 12 (Workflow Design)
 ```
-
----
 
 ## Common GIS Workflows
 
@@ -169,7 +183,18 @@ What's your question?
 5. **Ground truth**: Field verification with GPS (Topic 7)
 6. **Act**: Variable rate application maps
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">For continuous surfaces like elevation you will usually reach for…</p>
+
+- Tabular joins only
+- Raster tools
+
+<p class="quiz-why">Continuous data fit naturally in a grid.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Your field" markdown>
 
 ## Connecting to Your Field
 
@@ -238,7 +263,18 @@ What's your question?
 
 **Key topics**: 8, 9, 11
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Which is an example of GIS in public health?</p>
+
+- Mapping disease cases to find clusters
+- Designing a logo
+
+<p class="quiz-why">John Snow did this back in 1854.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Careers" markdown>
 
 ## Beyond This Course
 
@@ -298,8 +334,6 @@ What's your question?
 - Cartography
 - Surveying (if combining with GIS)
 
----
-
 ## GIS Career Paths
 
 ### Job Titles
@@ -341,7 +375,18 @@ What's your question?
 
 **Outlook**: Strong! GIS jobs growing faster than average.
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Which skill pairs especially well with GIS in many jobs?</p>
+
+- Programming, such as Python
+- Calligraphy
+
+<p class="quiz-why">Automation and data skills are in high demand.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Portfolio" markdown>
 
 ## Your GIS Portfolio
 
@@ -391,8 +436,6 @@ What's your question?
 - Multi-criteria suitability analysis
 - Time series change detection
 
----
-
 ## Advice from GIS Professionals
 
 ### Best Practices
@@ -411,7 +454,18 @@ What's your question?
 - ✅ Never stop learning
 - ✅ Teach others (best way to learn!)
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">A strong portfolio piece shows…</p>
+
+- The question, your process and a clear final map
+- Only a screenshot of the software
+
+<p class="quiz-why">Employers want to see how you think.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Final Thoughts
 
@@ -440,8 +494,6 @@ GIS is more than software - it's a way of thinking spatially about problems and 
 **"The best time to plant a tree was 20 years ago. The second best time is now."**
 
 You've planted your GIS tree. Keep nurturing it!
-
----
 
 ## Course Reflection
 
@@ -472,8 +524,6 @@ You've planted your GIS tree. Keep nurturing it!
 - Problem-solving
 - Communication
 
----
-
 ## Key Takeaways
 
 <div class="admonition success" markdown>
@@ -491,8 +541,6 @@ You've planted your GIS tree. Keep nurturing it!
 10. **Share your knowledge** - Teaching reinforces learning
 
 </div>
-
----
 
 ## Moving Forward
 
@@ -516,8 +564,6 @@ You've planted your GIS tree. Keep nurturing it!
 3. Contribute to open source project
 4. Pursue certification
 
----
-
 ## Final Resources
 
 ### Essential Bookmarks
@@ -537,8 +583,6 @@ You've planted your GIS tree. Keep nurturing it!
 - [GeoNet (Esri)](https://community.esri.com)
 - [QGIS Community](https://www.qgis.org/en/site/getinvolved/index.html)
 
----
-
 ## Congratulations! 🎉
 
 You've completed Introduction to GIS!
@@ -553,8 +597,6 @@ You now have the foundational skills to:
 
 **Welcome to the world of GIS. Now go make amazing maps! 🗺️**
 
----
-
 ## Course Feedback
 
 We'd love to hear from you! Please provide feedback on:
@@ -564,3 +606,65 @@ We'd love to hear from you! Please provide feedback on:
 - Your favorite labs/projects
 
 **Thank you for your hard work and dedication throughout this course!**
+
+<div class="review-quiz" data-title="Review Topic 15: Synthesis and Moving Forward" markdown>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which data model suits a continuous surface like rainfall?</p>
+
+- Vector points only
+- Raster
+
+<p class="quiz-why">Covered in Topic 2.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Before measuring areas, make sure your data use…</p>
+
+- A projected CRS
+- Geographic degrees
+
+<p class="quiz-why">Covered in Topic 3.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Counting crimes in each neighborhood uses…</p>
+
+- A tabular join
+- A spatial join
+
+<p class="quiz-why">Covered in Topic 5.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Finding land within 500 m of streams starts with…</p>
+
+- A buffer
+- A dissolve
+
+<p class="quiz-why">Covered in Topic 6.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">NDVI helps you study…</p>
+
+- Road networks
+- Vegetation health
+
+<p class="quiz-why">Covered in Topic 10.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">Estimating temperature between weather stations uses…</p>
+
+- Interpolation
+- Geocoding
+
+<p class="quiz-why">Covered in Topic 11.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>

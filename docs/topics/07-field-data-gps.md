@@ -1,24 +1,28 @@
+---
+hide:
+  - toc
+  - navigation
+---
+
 # Topic 7: Field Data Collection and GPS
 
-## Overview
 
 Collecting your own spatial data in the field is fundamental to many GIS projects. GPS devices, mobile apps, and drones enable precise location recording and data capture for ground-truthing, surveys, and mapping.
 
----
+??? abstract "Learning objectives"
+    By the end of this topic, you should be able to:
 
-## Learning Objectives
+    - Understand how GPS/GNSS works (trilateration)
+    - Recognize different GPS accuracy levels
+    - Collect field data using GPS devices and mobile apps
+    - Import GPS data into GIS software
+    - Understand UAV/drone remote sensing capabilities
+    - Plan field data collection campaigns
+    - Integrate field data with other GIS layers
 
-By the end of this topic, you should be able to:
+<div class="lesson" data-topic="7" data-finish="index.html" markdown>
 
-- Understand how GPS/GNSS works (trilateration)
-- Recognize different GPS accuracy levels
-- Collect field data using GPS devices and mobile apps
-- Import GPS data into GIS software
-- Understand UAV/drone remote sensing capabilities
-- Plan field data collection campaigns
-- Integrate field data with other GIS layers
-
----
+<section class="lesson-step" data-step="How GPS works" markdown>
 
 ## Global Positioning System (GPS)
 
@@ -141,7 +145,19 @@ By the end of this topic, you should be able to:
 
 Modern smartphones use multi-GNSS!
 
----
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">A receiver needs signals from at least how many satellites for a 3D position?</p>
+
+- Four
+- Two
+- Ten
+
+<p class="quiz-why">Three fix the position and a fourth corrects the receiver clock.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Collecting" markdown>
 
 ## Field Data Collection Methods
 
@@ -215,7 +231,19 @@ Modern smartphones use multi-GNSS!
 - Scientific monitoring
 - High-precision mapping
 
----
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Which usually gives the highest accuracy?</p>
+
+- A smartphone app
+- Survey-grade GNSS
+- A recreational handheld unit
+
+<p class="quiz-why">Survey-grade receivers can reach centimeter accuracy.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Drones" markdown>
 
 ## Drones / UAVs for Data Collection
 
@@ -340,7 +368,19 @@ Modern smartphones use multi-GNSS!
 - Timeline
 - Update frequency needed
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Which product is commonly made from overlapping drone photos?</p>
+
+- A shapefile of roads
+- A census table
+- An orthomosaic
+
+<p class="quiz-why">Photogrammetry stitches photos into a seamless, map-accurate image.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="File formats" markdown>
 
 ## GPS Data Formats
 
@@ -407,7 +447,19 @@ Modern smartphones use multi-GNSS!
    - Export to GeoPackage or Shapefile
    - Specify coordinate system (usually WGS84)
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">GPX files are…</p>
+
+- A raster image format
+- A database server
+- An XML format for GPS waypoints, tracks and routes
+
+<p class="quiz-why">GPX is the common exchange format for GPS devices and apps.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Plan & integrate" markdown>
 
 ## Planning Field Data Collection
 
@@ -478,8 +530,6 @@ Modern smartphones use multi-GNSS!
 - Cloud storage
 - External drive
 
----
-
 ## Integrating Field Data with GIS
 
 ### Typical Workflow
@@ -530,7 +580,19 @@ Modern smartphones use multi-GNSS!
 - Change detection validation
 - Model calibration
 
----
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Ground truthing means…</p>
+
+- Painting the ground
+- Deleting field data
+- Checking map or image data against what's actually on the ground
+
+<p class="quiz-why">It verifies, for example, that a classified pixel really is forest.</p>
+</div>
+
+</section>
+
+<section class="lesson-step" data-step="Wrap-up" markdown>
 
 ## Key Takeaways
 
@@ -548,16 +610,12 @@ Modern smartphones use multi-GNSS!
 
 </div>
 
----
-
 ## Further Reading
 
 - [GPS.gov - How GPS Works](https://www.gps.gov/systems/gps/)
 - [Interactive GPS Explanation](https://ciechanow.ski/gps/)
 - [FAA Drone Regulations](https://www.faa.gov/uas)
 - [QGIS GPS Tools Documentation](https://docs.qgis.org/3.28/en/docs/user_manual/working_with_gps/)
-
----
 
 ## Lab Exercise
 
@@ -576,10 +634,70 @@ Modern smartphones use multi-GNSS!
     
     [:octicons-arrow-right-24: Go to Lab 7](../labs/lab07.md)
 
----
+<div class="review-quiz" data-title="Review Topic 7: Field Data Collection and GPS" markdown>
 
-## Next Topic
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">GPS finds a position by…</p>
 
-You've learned field data collection! Now back to raster analysis with DEMs:
+- Trilateration from distances to several satellites
+- Using cell towers only
+- Measuring the sun's angle
 
-[:octicons-arrow-right-24: Topic 8: Raster Data & DEMs](08-raster-data-dems.md)
+<p class="quiz-why">Each signal gives a distance; several distances fix a point.</p>
+</div>
+
+<div class="quiz" data-answer="2" markdown>
+<p class="quiz-q">Tall buildings and tree canopy lower accuracy mainly through…</p>
+
+- Battery drain
+- Blocked signals and multipath reflections
+- Map projection
+
+<p class="quiz-why">Reflected signals travel farther, confusing the receiver.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">GNSS includes…</p>
+
+- GPS plus systems like GLONASS, Galileo and BeiDou
+- Only weather satellites
+- Only GPS
+
+<p class="quiz-why">More satellites mean better coverage and accuracy.</p>
+</div>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">A big advantage of drones over satellites is…</p>
+
+- No regulations
+- Global coverage every day
+- Very high resolution, on demand
+
+<p class="quiz-why">Drones fly low and when you choose.</p>
+</div>
+
+<div class="quiz" data-answer="1" markdown>
+<p class="quiz-q">A waypoint is…</p>
+
+- A single saved location
+- A polygon
+- A recorded line track
+
+<p class="quiz-why">Tracks are lines recorded as you move.</p>
+</div>
+
+<div class="quiz" data-answer="3" markdown>
+<p class="quiz-q">Before fieldwork you should…</p>
+
+- Wing it
+- Delete old maps
+- Plan your fields, test equipment and charge batteries
+
+<p class="quiz-why">Planning prevents lost days in the field.</p>
+</div>
+
+</div>
+
+</section>
+
+</div>
