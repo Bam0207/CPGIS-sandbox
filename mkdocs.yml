@@ -41,6 +41,9 @@ theme:
   icon:
     repo: fontawesome/brands/github
 
+hooks:
+  - hooks/cache_bust.py
+
 plugins:
   - search
   - autorefs
